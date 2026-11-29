@@ -35,8 +35,7 @@
               "title": "Untitled"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -203,10 +202,10 @@
       "bases:Create new base": false
     }
   },
-  "active": "abe863df2ac96f9f",
+  "active": "795dcfae5b7257c3",
   "lastOpenFiles": [
-    "Implementation.md",
     "Untitled.md",
+    "Implementation.md",
     "Simulation ANSYS.md",
     "TODO.md",
     "Pasted image 20261121072511.png",
