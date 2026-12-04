@@ -2,11 +2,6 @@
 \contentsline {chapter}{Kurzfassung}{ii}{chapter*.1}%
 \contentsline {chapter}{Symbol- und Abkürzungsverzeichnis}{vii}{chapter*.5}%
 \contentsline {chapter}{\numberline {1}Einleitung}{1}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Motivation und Ausgangslage}{1}{section.1.1}%
-\contentsline {section}{\numberline {1.2}Problemstellung}{1}{section.1.2}%
-\contentsline {section}{\numberline {1.3}Zielsetzung und Aufgabenstellung}{1}{section.1.3}%
-\contentsline {section}{\numberline {1.4}Abgrenzung}{1}{section.1.4}%
-\contentsline {section}{\numberline {1.5}Aufbau des Berichts}{1}{section.1.5}%
 \contentsline {chapter}{\numberline {2}Grundlagen und Stand der Technik}{2}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Messprinzipien für Kräfte}{2}{section.2.1}%
 \contentsline {section}{\numberline {2.2}Piezoresistiver Effekt und Dehnungsmessstreifen}{2}{section.2.2}%

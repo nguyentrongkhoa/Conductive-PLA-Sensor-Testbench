@@ -25,6 +25,8 @@
 \usepackage{xcolor}
 \usepackage[numbers]{natbib}
 \usepackage[hidelinks]{hyperref}
+\usepackage{setspace}
+\setstretch{1.15} % Zeilenabstand 1,15
 \graphicspath{{bilder/}}
 
 % --- Hinweise/Platzhalter: auf \hinweisefalse setzen, um sie auszublenden ---
@@ -33,16 +35,14 @@
 \newcommand{\todo}[1]{\ifhinweise{\color{red!70!black}\bfseries [TODO: #1]}\fi}
 
 % --- Metadaten ---
-\newcommand{\berichttitel}{Entwicklung und Charakterisierung eines Kraftsensors\\aus leitfähigem PLA (Protopasta)}
+\newcommand{\berichttitel}{Entwicklung und Charakterisierung eines Kraftsensors\\aus leitfähigem PLA}
 \newcommand{\berichtart}{Technischer Bericht -- Forschungsprojekt Mechatronik}
-\newcommand{\autor}{Vorname Nachname}
-\newcommand{\matrikel}{Matrikelnummer}
-\newcommand{\betreuer}{Prof.\ Dr.\ Name}
+\newcommand{\autor}{Joffre Nunez Rodriguez und Khoa Nguyen}
+\newcommand{\matrikel}{951990}
+\newcommand{\betreuer}{Prof.\ Dr.\ Karsten Pietsch}
 \newcommand{\abgabedatum}{\today}
 
-% Nur ausgewählte Kapitel setzen (zum schnellen Testen), z.\,B.:
-% \includeonly{kapitel/04_konstruktion,kapitel/06_ergebnisse}
-
+\newcommand{\myvspace}{\vspace{0.5cm}}
 \begin{document}
 
 % ------------------------- Vorspann -------------------------
