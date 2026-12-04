@@ -1,0 +1,59 @@
+This is BibTeX, Version 0.99d (TeX Live 2025)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: Bericht.aux
+A level-1 auxiliary file: kapitel/00_titelblatt.aux
+A level-1 auxiliary file: kapitel/01_kurzfassung.aux
+A level-1 auxiliary file: kapitel/02_symbolverzeichnis.aux
+A level-1 auxiliary file: kapitel/10_einleitung.aux
+A level-1 auxiliary file: kapitel/20_grundlagen.aux
+A level-1 auxiliary file: kapitel/30_anforderungen_konzept.aux
+A level-1 auxiliary file: kapitel/40_konstruktion_fertigung.aux
+A level-1 auxiliary file: kapitel/50_messaufbau.aux
+A level-1 auxiliary file: kapitel/60_ergebnisse.aux
+A level-1 auxiliary file: kapitel/70_diskussion.aux
+A level-1 auxiliary file: kapitel/80_zusammenfassung_ausblick.aux
+The style file: unsrtnat.bst
+A level-1 auxiliary file: kapitel/90_anhang.aux
+A level-1 auxiliary file: kapitel/99_erklaerung.aux
+Database file #1: literatur.bib
+You've used 1 entry,
+            2481 wiz_defined-function locations,
+            569 strings with 4928 characters,
+and the built_in function-call counts, 286 in all, are:
+= -- 21
+> -- 7
+< -- 1
++ -- 4
+- -- 2
+* -- 11
+:= -- 49
+add.period$ -- 3
+call.type$ -- 1
+change.case$ -- 2
+chr.to.int$ -- 1
+cite$ -- 1
+duplicate$ -- 14
+empty$ -- 31
+format.name$ -- 3
+if$ -- 57
+int.to.chr$ -- 1
+int.to.str$ -- 2
+missing$ -- 0
+newline$ -- 13
+num.names$ -- 3
+pop$ -- 13
+preamble$ -- 1
+purify$ -- 1
+quote$ -- 0
+skip$ -- 12
+stack$ -- 0
+substring$ -- 2
+swap$ -- 2
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 7
+warning$ -- 0
+while$ -- 2
+width$ -- 0
+write$ -- 19

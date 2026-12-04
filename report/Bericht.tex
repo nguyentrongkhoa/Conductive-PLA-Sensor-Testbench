@@ -1,32 +1,79 @@
-\documentclass[a4paper,11pt]{article}
+% =====================================================================
+% Technischer Bericht: Kraftsensor aus leitfähigem PLA (Protopasta)
+% Gliederung nach dem Muster "Technische Berichte" (Vorspann / Hauptteil / Anhang)
+% Jedes Kapitel liegt als eigene Datei in kapitel/ und wird per \include
+% eingebunden. Einzelne Kapitel testen: \includeonly{kapitel/04_konstruktion}
+% =====================================================================
+\documentclass[a4paper,11pt,headings=normal,numbers=noenddot]{scrreprt}
+
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[ngerman]{babel}
+\usepackage[autostyle]{csquotes}
+\usepackage{microtype}
 \usepackage{graphicx}
-\usepackage{caption}
-% Pakete für die Systemskizze (skizze_system.tex)
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath,amssymb}
+\usepackage[locale=DE,separate-uncertainty=true]{siunitx}
 \usepackage{tikz}
 \usepackage{circuitikz}
 \usetikzlibrary{patterns,arrows.meta,calc}
 \usepackage{standalone}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage[numbers]{natbib}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{bilder/}}
 
-\title{Forschungsprojekt: Dehnungsmessstreifen aus leitfähigem PLA}
-\author{}
-\date{\today}
+% --- Hinweise/Platzhalter: auf \hinweisefalse setzen, um sie auszublenden ---
+\newif\ifhinweise \hinweisetrue
+\newcommand{\hinweis}[1]{\ifhinweise{\color{blue!60!black}\itshape [Hinweis: #1]}\fi}
+\newcommand{\todo}[1]{\ifhinweise{\color{red!70!black}\bfseries [TODO: #1]}\fi}
+
+% --- Metadaten ---
+\newcommand{\berichttitel}{Entwicklung und Charakterisierung eines Kraftsensors\\aus leitfähigem PLA (Protopasta)}
+\newcommand{\berichtart}{Technischer Bericht -- Forschungsprojekt Mechatronik}
+\newcommand{\autor}{Vorname Nachname}
+\newcommand{\matrikel}{Matrikelnummer}
+\newcommand{\betreuer}{Prof.\ Dr.\ Name}
+\newcommand{\abgabedatum}{\today}
+
+% Nur ausgewählte Kapitel setzen (zum schnellen Testen), z.\,B.:
+% \includeonly{kapitel/04_konstruktion,kapitel/06_ergebnisse}
 
 \begin{document}
-\maketitle
 
-\section{Systemaufbau}
+% ------------------------- Vorspann -------------------------
+\pagenumbering{roman}
+\include{kapitel/00_titelblatt}
+\include{kapitel/01_kurzfassung}
 
-\begin{figure}[htbp]
-  \centering
-  \resizebox{\textwidth}{!}{\input{skizze_system}}
-  \caption{Schematische Darstellung des Messsystems: (a) Draufsicht und (b) Seitenansicht
-    des Federkörpers mit PLA-Isolierschicht und cPLA-Dehnungsmessstreifen,
-    (c) Auswertung über eine Wheatstone-Brücke mit GSV-USB-Messverstärker.
-    Die Darstellung ist nicht maßstäblich.}
-  \label{fig:systemskizze}
-\end{figure}
+\tableofcontents
+\listoffigures
+\listoftables
+\include{kapitel/02_symbolverzeichnis}
+
+% ------------------------- Hauptteil -------------------------
+\cleardoublepage
+\pagenumbering{arabic}
+\include{kapitel/10_einleitung}
+\include{kapitel/20_grundlagen}
+\include{kapitel/30_anforderungen_konzept}
+\include{kapitel/40_konstruktion_fertigung}
+\include{kapitel/50_messaufbau}
+\include{kapitel/60_ergebnisse}
+\include{kapitel/70_diskussion}
+\include{kapitel/80_zusammenfassung_ausblick}
+
+% ------------------------- Nachspann -------------------------
+\bibliographystyle{unsrtnat}
+\bibliography{literatur}
+\addcontentsline{toc}{chapter}{Literaturverzeichnis}
+
+\appendix
+\include{kapitel/90_anhang}
+\include{kapitel/99_erklaerung}
 
 \end{document}
