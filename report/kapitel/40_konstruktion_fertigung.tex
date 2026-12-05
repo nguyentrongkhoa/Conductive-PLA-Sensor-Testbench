@@ -1,10 +1,10 @@
 \chapter{Konstruktion und Fertigung}
 \label{ch:konstruktion}
 
-\hinweis{So beschreiben, dass ein Dritter den Sensor nachbauen kann: Maße, Werkstoffe, Druckparameter. Detaillierte Zeichnungen und Parametertabellen in den Anhang auslagern.}
+\section{CAD-Konstruktion des Gesamtsystems}
+\label{sec:CAD}
 
-\section{Geometrie}
-\label{sec:geometrie}
+\subsection{Kraftsensor}
 
 \noindent Die Messstruktur des Sensors ist ein Mäander aus leitfähigem PLA der Marke Protopasta. 
 Damit möglichst viele Geometrien simuliert und getestet werden können, wird der Mäander parametrisiert. 
@@ -13,7 +13,7 @@ mit den verwendeten Parametern, deren Bedeutung in Tabelle~\ref{tab:meander_para
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.85\textwidth]{Meander.png}
+  \includegraphics[width=\textwidth]{Meander.png}
   \caption{Parametrisierte Mäandergeometrie des Kraftsensors}
   \label{fig:meander}
 \end{figure}
@@ -36,6 +36,35 @@ mit den verwendeten Parametern, deren Bedeutung in Tabelle~\ref{tab:meander_para
     \bottomrule
   \end{tabularx}
 \end{table}
+
+\subsection{PLA-Substrat}
+\label{sec:substrat}
+
+\noindent Das Substrat ist eine rechteckige PLA-Platte, die als Druckuntergrund für den Mäander dient.  
+Dafür besitzt die Platte in der Mitte eine Aussparung in Form des Mäanders, in die der Kraftsensor eingebettet wird 
+(Abbildung~\ref{fig:substrat}). 
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{Substrat.png}
+  \caption{PLA-Substrat mit Aussparung für den Kraftsensor}
+  \label{fig:substrat}
+\end{figure}
+
+\subsection{Gesamtbaugruppe}
+\label{sec:baugruppe}
+
+\noindent Abbildung~\ref{fig:gesamt} zeigt die Baugruppe aus Verformungskörper, Substrat und Kraftsensor. 
+Das Substrat mit dem eingelegten Mäander sitzt auf der Oberseite des Verformungskörpers geklebt 
+in der Nähe eines Endes. Der Abstand zur Einspannungsfläche wird über den Parameter \texttt{SUBSTRATE\_OFFSET} 
+festgelegt. Damit lässt sich die Dehnung $\varepsilon$ im Mäanders gezielt einstellen. 
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{Gesamt.png}
+  \caption{Baugruppe aus Verformungskörper, PLA-Substrat und Kraftsensor}
+  \label{fig:gesamt}
+\end{figure}
 
 \section{FEM-Simulation}
 \label{sec:fem_simulation}
@@ -94,6 +123,84 @@ structural-thermal-electric und nicht structural-electric Simulationen anbietet.
     Wärmeleitfähigkeit $\lambda$ & \SI{0.136}{\watt\per\meter\per\kelvin} & \SI{0.136}{\watt\per\meter\per\kelvin} & \todo{Quelle} \\
     Spez.\ Widerstand $\rho_x,\rho_y$ & \SI{1e9}{\ohm\meter} & \SI{0.3}{\ohm\meter} & cPLA: \cite{mauriziDynamicMeasurementsUsing2019} \\
     Spez.\ Widerstand $\rho_z$ & \SI{1e9}{\ohm\meter} & \SI{1.15}{\ohm\meter} & cPLA: \cite{mauriziDynamicMeasurementsUsing2019} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Modell und Vernetzung}
+\noindent Das Modell besteht aus drei Körpern, die über feste Kontakte (\emph{Bonded}) miteinander verbunden sind: dem Verformungskörper aus 
+Stahl, dem PLA-Substrat und dem Kraftsensor aus cPLA. Das Netz hat global eine Elementgröße von \SI{10}{\milli\meter}, 
+die an den Kontaktflächen auf \SI{2}{\milli\meter} verfeinert wird, damit die Dehnungsübertragung genauer abgebildet werden kann.
+Die \SI{2}{\milli\meter} hat sich in der Praxis als guter Kompromiss zwischen Genauigkeit und Rechenzeit erwiesen. 
+Sie ergab sich aus einer manuellen Netzverfeinerung, bei der die Elementgröße (anfangend bei \SI{5}{\milli\meter}) 
+sukzessiv reduziert wurde, bis der simulierte $R_0$ sich weniger als \SI{0,5}{\percent} änderten. Bei einer reinen
+\texttt{structural}-Simulation in ANSYS könnte dieser Prozess durch die Funktion \texttt{Adaptive Convergence} automatisiert werden, 
+die in der \texttt{Coupled-Field-Static}-Simulation jedoch nicht verfügbar ist. 
+
+\subsection{Randbedingungen und Lasten}
+\noindent Tabelle~\ref{tab:fem_randbedingungen} fasst die für die FEM-Simulation eingeführten Randbedingungen und Lasten zusammen.
+Diese unterteilt sich je nach Art in 3 Kategorien: mechanisch, elektrisch sowie thermisch. Auf mechanischer Seite
+wird der Verformungskörper am einen Ende fest eingespannt (\texttt{Fixed Support}), während am anderen Ende eine Kraft auf 
+die Krafteinleitungsfläche (s. Abb.~\ref{fig:Konzept}) in Richtung $-z$ aufgebracht wird. Diese Kraft wird in ANSYS Mechanical
+durch die Funktion $F(t) = -10t$ vorgegeben, sodass am Ende des Simulationszeitraums von \SI{10}{\second} 
+die Maximalkraft von \SI{100}{\newton} erreicht wird. 
+
+\begin{table}[htbp]
+  \centering
+  \caption{Randbedingungen und Lasten der FEM-Simulation}
+  \label{tab:fem_randbedingungen}
+  \small
+  \begin{tabularx}{\textwidth}{@{}lXr@{}}
+    \toprule
+    Art & Aufbringung & Wert \\
+    \midrule
+    Einspannung & Feste Einspannung am Ende des Federkörpers & --- \\
+    Kraft & Krafteinleitungsfläche, Richtung $-z$, linear ansteigend in \SI{10}{\second} & \SI{100}{\newton} \\
+    Strom & Eingeprägt am Kraftsensor, konstant & \SI{1}{\milli\ampere} \\
+    Spannung & Zweite Kontaktfläche des Kraftsensors als Masse & \SI{0}{\volt} \\
+    Temperatur & Starttemperatur des Kraftsensors & \SI{22}{\degreeCelsius} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\noindent Um den Widerstand des Kraftsensors zu messen, wird ein konstanter Strom $I = \SI{1}{\milli\ampere}$ von einem Ende 
+durch den Mäander geschickt. Das andere Ende wird auf Masse (0V) gelegt, dadurch entspricht die maximale Spannung am Kraftsensor
+(in mV gemessen) exakt dem Widerstand in $\Omega$ laut des Ohmschen Gesetzes $R = \frac{U}{I}$. Dieser Ansatz, eine Stromlast 
+vorzugeben, hat somit den Vorteil, dass der Widerstand direkt aus der Simulation abgelesen werden kann. Würde man stattdessen
+eine Spannungslast festlegen, müsste man zuerst $I$ über die angezeigte Stromdichte $J$ und die Querschnittsfläche $A$ berechnen ($I = J \cdot A$), 
+bevor der Widerstand bestimmt werden kann. 
+
+\myvspace
+
+\noindent Zu guter Letzt muss noch eine thermische Randbedingung eingeführt werden, da ANSYS andernfalls eine Fehlermeldung ausgäbe. 
+Dafür wird hier arbiträr die Oberfläche des cPLA-Kraftsensors auf \SI{22}{\degreeCelsius} gesetzt, ohne dass dies
+eine physikalische Bedeutung für die Simulation hat. % TODO: physics region erwähnen?
+
+\subsection{Ergebnisse}
+\noindent Tabelle~\ref{tab:fem_ergebnisse} fasst die wichtigsten Ergebnisse bei der Maximalkraft von \SI{100}{\newton} zusammen. 
+Die Reaktionskraft an der Einspannung beträgt ebenfalls \SI{100}{\newton}, die Last wird im Modell also korrekt aufgebracht. 
+Die größte Dehnung tritt im Messgitter auf. Im Federkörper bleibt die Vergleichsspannung unter der Streckgrenze, 
+der Sicherheitsfaktor gegen Fließen ist mit \num{1.14} jedoch gering. Aus der Spannung von \SI{22.5}{\volt} bei einem Strom von 
+\SI{1}{\milli\ampere} ergibt sich für das Messgitter ein Grundwiderstand $R_0$ von etwa \SI{22.5}{\kilo\ohm}.
+\todo{Relative Widerstandsänderung $\Delta R / R_0$ und $k$-Faktor aus der Simulation ergänzen.}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Wichtigste Simulationsergebnisse bei $F = \SI{100}{\newton}$ (Variante \texttt{sensor\_15a})}
+  \label{tab:fem_ergebnisse}
+  \small
+  \begin{tabularx}{\textwidth}{@{}Xr@{}}
+    \toprule
+    Größe & Wert \\
+    \midrule
+    Reaktionskraft an der Einspannung & \SI{100}{\newton} \\
+    Maximale Gesamtverformung & \SI{2.22}{\milli\meter} \\
+    Maximale Vergleichsdehnung (im Messgitter) & \SI{2.17}{\milli\meter\per\meter} \\
+    Mittlere Vergleichsdehnung (alle Körper) & \SI{0.63}{\milli\meter\per\meter} \\
+    Maximale Vergleichsspannung & \SI{219}{\mega\pascal} \\
+    Minimaler Sicherheitsfaktor gegen Fließen (Federkörper) & \num{1.14} \\
+    Maximale Spannung am Messgitter bei \SI{1}{\milli\ampere} & \SI{22.5}{\volt} \\
+    Grundwiderstand $R_0$ des Messgitters & \SI{22.5}{\kilo\ohm} \\
     \bottomrule
   \end{tabularx}
 \end{table}
