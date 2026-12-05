@@ -1,0 +1,7 @@
+# encoding: utf-8
+# 2026 R1
+SetScriptVersion(Version="26.1.174")
+ExportReport(FilePath="C:/Users/khoa1/Downloads/simulation_report.html")
+system1 = GetSystem(Name="SYS 1")
+model1 = system1.GetContainer(ComponentName="Model")
+model1.Edit()

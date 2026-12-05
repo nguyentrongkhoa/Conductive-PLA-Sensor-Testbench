@@ -6,9 +6,10 @@
 \section{Geometrie}
 \label{sec:geometrie}
 
-Die Messstruktur des Sensors ist ein Mäander aus leitfähigem PLA der Marke Protopasta. Er wurde in Creo vollständig parametrisch 
-modelliert, sodass sich seine Geometrie über wenige Parameter verändern lässt. Abbildung~\ref{fig:meander} zeigt das Modell 
-mit den verwendeten Parametern, Tabelle~\ref{tab:meander_param} erläutert ihre Bedeutung.
+\noindent Die Messstruktur des Sensors ist ein Mäander aus leitfähigem PLA der Marke Protopasta. 
+Damit möglichst viele Geometrien simuliert und getestet werden können, wird der Mäander parametrisiert. 
+Abbildung~\ref{fig:meander} zeigt das Modell 
+mit den verwendeten Parametern, deren Bedeutung in Tabelle~\ref{tab:meander_param} erläutert wird.
 
 \begin{figure}[htbp]
   \centering
@@ -27,8 +28,8 @@ mit den verwendeten Parametern, Tabelle~\ref{tab:meander_param} erläutert ihre 
     \midrule
     \texttt{N\_LEGS}       & Anzahl der Schenkel des Mäanders \\
     \texttt{W\_LEGS}       & Breite eines Schenkels \\
-    \texttt{G\_LEGS}       & Abstand (Spalt) zwischen zwei benachbarten Schenkeln \\
-    \texttt{L\_A}          & Länge der Schenkel zwischen Start- und Endschleife \\
+    \texttt{G\_LEGS}       & Abstand (auf englisch \textbf{G}ap) zwischen zwei benachbarten Schenkeln \\
+    \texttt{L\_A}          & \textbf{A}ktive Länge der Schenkel (gemessen zwischen Start- und Endschleife) \\
     \texttt{B\_GAUGE}      & Abstand der beiden Schleifen zueinander (Mitte zu Mitte) \\
     \texttt{L\_START\_LOOP} & Ausdehnung der Startschleife in Schenkelrichtung \\
     \texttt{L\_END\_LOOP}   & Ausdehnung der Endschleife in Schenkelrichtung \\
@@ -36,9 +37,58 @@ mit den verwendeten Parametern, Tabelle~\ref{tab:meander_param} erläutert ihre 
   \end{tabularx}
 \end{table}
 
-\section{Werkstoffe}
-\label{sec:werkstoffe}
-\todo{Federkörper-Werkstoff, Isolations-PLA, leitfähiges PLA von Protopasta (Typ, Charge, Kennwerte).}
+\section{FEM-Simulation}
+\label{sec:fem_simulation}
+Um nur Prototypen mit gewünschten Eigenschaften - wie bspw. Grundwiderstand $R_0$, relative Widerstandsänderung 
+$\Delta R / R_0$ und Dehnungsempfindlichkeit $k$ - fertigen zu müssen, 
+wird das dreiteilige Gesamtsystem vorab mit der Finite-Element-Methode (FEM) in der Software ANSYS (Version 2026 R1) simuliert.
+Von Interesse sind vor allem die Größen $\varepsilon$, $\Delta R / R_0$ und somit der $k$-Faktor. Für diesen Zweck
+bietet sich in ANSYS die \texttt{Coupled-Field-Static}-Simulation an, die gekoppelte Einflüsse zwischen Mechanik und 
+Elektrizität berücksichtigt. Der Weg von der CAD-Geometrie bis hin zu Simulationsergbenissen wird im Folgenden beschrieben.
+
+\subsection{CAD-Geometrie importieren}
+- Ansys hat Schnittstelle zu Creo, jedoch unterstützt 2026 R1 nur bis Creo 12
+- Durch Schnittstelle können Parameter direkt von ANSYS verändert werden
+- Leider wird Creo 13.4.0.0 -> Integration nur als STEP-Datei möglich
+
+\subsection{Werkstoffe definieren}
+Für die Simulation werden zwei Werkstoffe benötigt: PLA für Federkörper und Substrat sowie das leitfähige PLA (cPLA) 
+von Protopasta für den Mäander. Beide wurden in der ANSYS-Materialdatenbank (\emph{Engineering Data}) angelegt. 
+Tabelle~\ref{tab:werkstoffe} fasst die verwendeten Werkstoffkennwerte zusammen.
+
+\myvspace
+
+\noindent Das cPLA besteht aus einer PLA-Matrix mit Leitruß als Füllstoff \cite{beniakResistanceStrengthConductive2022}. 
+Wegen des Druckverfahrens ist es elektrisch anisotrop: Der Hersteller gibt für Protopasta einen spezifischen Widerstand 
+von \SI{30}{\ohm\centi\meter} in der Schichtebene und \SI{115}{\ohm\centi\meter} quer zu den Schichten an 
+\cite{mauriziDynamicMeasurementsUsing2019}. Das cPLA wird deshalb mit einem orthotropen spezifischen Widerstand modelliert. In $x$- und $y$-Richtung (Schichtebene) beträgt er \SI{0.3}{\ohm\meter}, in $z$-Richtung (Schichtnormale) \SI{1.15}{\ohm\meter}. Das PLA von Federkörper und Substrat ist ein elektrischer Isolator und erhält einen sehr hohen spezifischen Widerstand, sodass in der Simulation kein Strom durch diese Bauteile fließt.
+
+\myvspace
+
+\noindent Das Elastizitätsmodul des cPLA beträgt \SI{1.231}{\giga\pascal} \cite{crapnellRecycledPETgEmbedded2024}. 
+Seine Zugfestigkeit liegt unter der von reinem PLA, da der Leitruß die Festigkeit herabsetzt \cite{beniakResistanceStrengthConductive2022}. 
+Die Querkontraktionszahl $\nu$ wird in beiden Werkstoffen berücksichtigt, weil die Querkontraktion die 
+simulierte Widerstandsänderung merklich beeinflusst \cite{gooding3DPrintedStrain2017}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Werkstoffkennwerte für PLA und cPLA}
+  \label{tab:werkstoffe}
+  \small
+  \begin{tabularx}{\textwidth}{@{}lccX@{}}
+    \toprule
+    Eigenschaft & PLA & cPLA & Quelle \\
+    \midrule
+    Dichte $\rho$ & \SI{1250}{\kilo\gram\per\cubic\meter} & \SI{1150}{\kilo\gram\per\cubic\meter} & \todo{Quelle} \\
+    Elastizitätsmodul $E$ & \SI{1.05}{\giga\pascal} & \SI{1.231}{\giga\pascal} & cPLA: \cite{crapnellRecycledPETgEmbedded2024}; PLA: \todo{Quelle} \\
+    Querkontraktionszahl $\nu$ & \num{0.33} & \num{0.42} & \todo{Quelle} \\
+    Zugfestigkeit & \SI{47}{\mega\pascal} & \SI{32.1}{\mega\pascal} & \cite{beniakResistanceStrengthConductive2022} \\
+    Wärmeleitfähigkeit $\lambda$ & \SI{0.136}{\watt\per\meter\per\kelvin} & \SI{0.136}{\watt\per\meter\per\kelvin} & \todo{Quelle} \\
+    Spez.\ Widerstand $\rho_x,\rho_y$ & \SI{1e9}{\ohm\meter} & \SI{0.3}{\ohm\meter} & cPLA: \cite{mauriziDynamicMeasurementsUsing2019} \\
+    Spez.\ Widerstand $\rho_z$ & \SI{1e9}{\ohm\meter} & \SI{1.15}{\ohm\meter} & cPLA: \cite{mauriziDynamicMeasurementsUsing2019} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \section{Fertigung}
 \label{sec:fertigung}
