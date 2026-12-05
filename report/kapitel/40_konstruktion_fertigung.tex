@@ -3,9 +3,38 @@
 
 \hinweis{So beschreiben, dass ein Dritter den Sensor nachbauen kann: Maße, Werkstoffe, Druckparameter. Detaillierte Zeichnungen und Parametertabellen in den Anhang auslagern.}
 
-\section{Aufbau und Geometrie}
+\section{Geometrie}
 \label{sec:geometrie}
-\todo{Gesamtaufbau (Federkörper, Isolationsschicht, Messstruktur), Konstruktionsmodell (Creo), Maße, Bauteilfügung.}
+
+Die Messstruktur des Sensors ist ein Mäander aus leitfähigem PLA der Marke Protopasta. Er wurde in Creo vollständig parametrisch 
+modelliert, sodass sich seine Geometrie über wenige Parameter verändern lässt. Abbildung~\ref{fig:meander} zeigt das Modell 
+mit den verwendeten Parametern, Tabelle~\ref{tab:meander_param} erläutert ihre Bedeutung.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Meander.png}
+  \caption{Parametrisierte Mäandergeometrie des Kraftsensors}
+  \label{fig:meander}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Parameter der Mäanderstruktur}
+  \label{tab:meander_param}
+  \begin{tabularx}{\textwidth}{@{}lX@{}}
+    \toprule
+    Parameter & Bedeutung \\
+    \midrule
+    \texttt{N\_LEGS}       & Anzahl der Schenkel des Mäanders \\
+    \texttt{W\_LEGS}       & Breite eines Schenkels \\
+    \texttt{G\_LEGS}       & Abstand (Spalt) zwischen zwei benachbarten Schenkeln \\
+    \texttt{L\_A}          & Länge der Schenkel zwischen Start- und Endschleife \\
+    \texttt{B\_GAUGE}      & Abstand der beiden Schleifen zueinander (Mitte zu Mitte) \\
+    \texttt{L\_START\_LOOP} & Ausdehnung der Startschleife in Schenkelrichtung \\
+    \texttt{L\_END\_LOOP}   & Ausdehnung der Endschleife in Schenkelrichtung \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \section{Werkstoffe}
 \label{sec:werkstoffe}
