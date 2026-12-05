@@ -11,37 +11,37 @@
 \contentsline {chapter}{\numberline {3}Anforderungen und Sensorkonzept}{3}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Anforderungen}{3}{section.3.1}%
 \contentsline {section}{\numberline {3.2}Lösungsvarianten und Auswahl}{7}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Gewähltes Konzept und Funktionsweise}{7}{section.3.3}%
-\contentsline {chapter}{\numberline {4}Konstruktion und Fertigung}{8}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Aufbau und Geometrie}{8}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Werkstoffe}{8}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Fertigung}{8}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Kontaktierung und Nachbearbeitung}{8}{section.4.4}%
-\contentsline {chapter}{\numberline {5}Messaufbau und Versuchsdurchführung}{9}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Messkette}{9}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Referenzmessung und Belastungseinrichtung}{9}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Versuchsplan}{9}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Datenerfassung und Auswertung}{9}{section.5.4}%
-\contentsline {chapter}{\numberline {6}Ergebnisse}{10}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Elektrisches Verhalten im unbelasteten Zustand}{10}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Statische Kennlinie}{10}{section.6.2}%
-\contentsline {section}{\numberline {6.3}Hysterese und Wiederholbarkeit}{10}{section.6.3}%
-\contentsline {section}{\numberline {6.4}Zeitverhalten (Drift und Kriechen)}{10}{section.6.4}%
-\contentsline {section}{\numberline {6.5}Zusammenfassung der Kennwerte}{10}{section.6.5}%
-\contentsline {chapter}{\numberline {7}Diskussion}{11}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Interpretation der Ergebnisse}{11}{section.7.1}%
-\contentsline {section}{\numberline {7.2}Vergleich mit den Anforderungen}{11}{section.7.2}%
-\contentsline {section}{\numberline {7.3}Vergleich mit dem Stand der Technik}{11}{section.7.3}%
-\contentsline {section}{\numberline {7.4}Fehlerbetrachtung und Messunsicherheit}{11}{section.7.4}%
-\contentsline {chapter}{\numberline {8}Zusammenfassung und Ausblick}{12}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Zusammenfassung}{12}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Ausblick}{12}{section.8.2}%
-\contentsline {chapter}{Literaturverzeichnis}{13}{chapter*.8}%
+\contentsline {section}{\numberline {3.3}Sensorkonzept}{8}{section.3.3}%
+\contentsline {chapter}{\numberline {4}Konstruktion und Fertigung}{10}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Aufbau und Geometrie}{10}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Werkstoffe}{10}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Fertigung}{10}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Kontaktierung und Nachbearbeitung}{10}{section.4.4}%
+\contentsline {chapter}{\numberline {5}Messaufbau und Versuchsdurchführung}{11}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Messkette}{11}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Referenzmessung und Belastungseinrichtung}{11}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Versuchsplan}{11}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Datenerfassung und Auswertung}{11}{section.5.4}%
+\contentsline {chapter}{\numberline {6}Ergebnisse}{12}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Elektrisches Verhalten im unbelasteten Zustand}{12}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Statische Kennlinie}{12}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Hysterese und Wiederholbarkeit}{12}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Zeitverhalten (Drift und Kriechen)}{12}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Zusammenfassung der Kennwerte}{12}{section.6.5}%
+\contentsline {chapter}{\numberline {7}Diskussion}{13}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Interpretation der Ergebnisse}{13}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Vergleich mit den Anforderungen}{13}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Vergleich mit dem Stand der Technik}{13}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Fehlerbetrachtung und Messunsicherheit}{13}{section.7.4}%
+\contentsline {chapter}{\numberline {8}Zusammenfassung und Ausblick}{14}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Zusammenfassung}{14}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Ausblick}{14}{section.8.2}%
+\contentsline {chapter}{Literaturverzeichnis}{15}{chapter*.9}%
 \def \@chapapp {\appendixname }
-\contentsline {chapter}{\numberline {A}Druckparameter}{14}{appendix.A}%
-\contentsline {chapter}{\numberline {B}Technische Zeichnungen}{15}{appendix.B}%
-\contentsline {chapter}{\numberline {C}Datenblätter}{16}{appendix.C}%
-\contentsline {chapter}{\numberline {D}Messdaten}{17}{appendix.D}%
-\contentsline {chapter}{\numberline {E}Auswerteskripte}{18}{appendix.E}%
-\contentsline {chapter}{Selbstständigkeitserklärung}{19}{chapter*.9}%
+\contentsline {chapter}{\numberline {A}Druckparameter}{16}{appendix.A}%
+\contentsline {chapter}{\numberline {B}Technische Zeichnungen}{17}{appendix.B}%
+\contentsline {chapter}{\numberline {C}Datenblätter}{18}{appendix.C}%
+\contentsline {chapter}{\numberline {D}Messdaten}{19}{appendix.D}%
+\contentsline {chapter}{\numberline {E}Auswerteskripte}{20}{appendix.E}%
+\contentsline {chapter}{Selbstständigkeitserklärung}{21}{chapter*.10}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

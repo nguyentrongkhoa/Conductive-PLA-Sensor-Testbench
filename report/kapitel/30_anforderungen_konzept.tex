@@ -6,7 +6,10 @@
 \section{Anforderungen}
 \label{sec:anforderungen}
 
-Tabelle~\ref{tab:anforderungen} fasst die Anforderungen an den Sensor zusammen. Sie sind nach Hauptmerkmalen gegliedert. Die Art der Anforderung ist mit F (Festforderung, muss erfüllt werden), Z (Zielforderung, soll möglichst gut erfüllt werden) oder W (Wunsch) gekennzeichnet. Bei quantitativen Anforderungen sind Mindestwert, Sollwert und Höchstwert angegeben.
+Tabelle~\ref{tab:anforderungen} fasst die Anforderungen an den Sensor zusammen. 
+Diese sind nach Abstimmung mit dem Projektbetreuer, Prof. Dr. Karsten Pietsch, zustandegekommen und lassen sich nach Hauptmerkmalen gliedern. 
+Die Art der Anforderung ist mit \textbf{F} (Festforderung, muss erfüllt werden), \textbf{Z} (Zielforderung, soll möglichst gut erfüllt werden) 
+oder \textbf{W} (Wunsch) gekennzeichnet. Bei quantitativen Anforderungen sind Mindestwert, Sollwert und Höchstwert angegeben.
 
 % Zeile: Nr. & Anforderung & Min & Soll & Max & Einheit & Art & Quelle
 \newcommand{\anf}[8]{#1 & #2 & #3 & #4 & #5 & #6 & #7 & #8 \\}
@@ -34,7 +37,7 @@ Tabelle~\ref{tab:anforderungen} fasst die Anforderungen an den Sensor zusammen. 
   \endlastfoot
 
   \anfkat{1}{Funktion}
-  \anf{1.1}{Der Sensor muss eine einwirkende Kraft in eine messbare Änderung des elektrischen Widerstands umsetzen (piezoresistiver Effekt des leitfähigen PLA).}{}{}{}{}{F}{LH}
+  \anf{1.1}{Der Sensor muss eine einwirkende Kraft in eine messbare Änderung des elektrischen Widerstands umsetzen.}{}{}{}{}{F}{LH\footnote{Lastenheft}}
   \anf{1.2}{Die Widerstandsänderung muss mit einer Messschaltung (Wheatstone-Brücke) in eine Spannung umgewandelt werden.}{}{}{}{}{F}{LH}
   \anf{1.3}{Die Brückenspannung muss verstärkt und mit einem A/D-Wandler digitalisiert werden.}{}{}{}{}{F}{LH}
   \anf{1.4}{Aus dem Messsignal muss mit einer Kalibrierfunktion die Kraft in Newton berechnet werden.}{}{}{}{}{F}{LH}
@@ -113,7 +116,21 @@ Tabelle~\ref{tab:anforderungen} fasst die Anforderungen an den Sensor zusammen. 
 \label{sec:varianten}
 \todo{Varianten kurz darstellen (z.\,B.\ Geometrie der Messstruktur, Aufbau des Federkörpers), Bewertung, Entscheidung mit Begründung.}
 
-\section{Gewähltes Konzept und Funktionsweise}
-\label{sec:gewaehltes_konzept}
-\todo{Wirkprinzip erklären: Kraft $\rightarrow$ Verformung des Federkörpers $\rightarrow$ Dehnung der cPLA-Struktur $\rightarrow$ Widerstandsänderung $\rightarrow$ Spannungssignal.}
+\section{Sensorkonzept}
+\label{sec:konzept}
 
+Abbildung~\ref{fig:konzept} zeigt das gewählte Konzept. Der Verformungskörper ist ein einseitig eingespannter, rechteckiger 
+Balken aus Stahl. Eine zu messende Kraft $F$ greift an der Krafteinleitungsfläche am freien Ende an und verformt den Balken. Auf dem Balken 
+liegt ein Substrat aus PLA, das den Sensor elektrisch isoliert. Darauf sitzt der mäanderförmige Kraftsensor aus leitfähigem PLA. 
+Die Verformung dehnt den Sensor, sodass sich sein Widerstand vom Grundwiderstand $R_0$ auf $R_0 + \Delta R_0$ ändert. 
+Der Sensor ist zusammen mit drei Festwiderständen $R_0$ zu einer Wheatstone-Viertelbrücke verschaltet, 
+die die Widerstandsänderung in die Brückenspannung $U_\mathrm{A}$ umsetzt. 
+Ein Messverstärker mit dem Verstärkungsfaktor $G$ verstärkt diese Spannung, und bei der Auswertung am Rechner 
+wird daraus die Kraft berechnet.
+
+\begin{sidewaysfigure}
+  \centering
+  \makebox[\linewidth][c]{\includegraphics[width=0.84\paperheight]{Konzept.pdf}} % gedreht: Seitenhöhe = Bildbreite
+  \caption{Schematische Darstellung des Kraftsensorkonzept}
+  \label{fig:konzept}
+\end{sidewaysfigure}
