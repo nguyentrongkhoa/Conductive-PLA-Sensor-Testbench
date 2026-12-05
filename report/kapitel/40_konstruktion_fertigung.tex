@@ -47,28 +47,36 @@ bietet sich in ANSYS die \texttt{Coupled-Field-Static}-Simulation an, die gekopp
 Elektrizität berücksichtigt. Der Weg von der CAD-Geometrie bis hin zu Simulationsergbenissen wird im Folgenden beschrieben.
 
 \subsection{CAD-Geometrie importieren}
-- Ansys hat Schnittstelle zu Creo, jedoch unterstützt 2026 R1 nur bis Creo 12
-- Durch Schnittstelle können Parameter direkt von ANSYS verändert werden
-- Leider wird Creo 13.4.0.0 -> Integration nur als STEP-Datei möglich
+\noindent ANSYS stellt mit dem \emph{Creo Interface for Ansys} eine Schnittstelle zu Creo Parametric bereit, über die 
+sich die CAD-Geometrie direkt in ANSYS einbinden lässt. Ein Vorteil dieser Schnittstelle ist, dass die in Creo 
+definierten Parameter, etwa die der Mäandergeometrie aus Tabelle~\ref{tab:meander_param}, unmittelbar von ANSYS 
+verändert werden können. Geometrievarianten lassen sich so ohne Umweg über Creo simulieren.
+
+\myvspace
+
+\noindent Die verwendete ANSYS-Version 2026~R1 unterstützt jedoch nur Creo-Versionen bis einschließlich Creo~12. 
+Da in diesem Projekt Creo Parametric 13.4.0.0 eingesetzt wird, ist die Schnittstelle nicht nutzbar. 
+Die Geometrie wird aus diesem Grund als STEP-Datei aus Creo exportiert und in ANSYS importiert. Jede Geometrievariante muss 
+manuell in Creo erzeugt und als eigene STEP-Datei exportiert werden.
 
 \subsection{Werkstoffe definieren}
-Für die Simulation werden zwei Werkstoffe benötigt: PLA für Federkörper und Substrat sowie das leitfähige PLA (cPLA) 
+Für die Simulation werden zwei Werkstoffe benötigt: PLA für das Isolierungssubstrat sowie das leitfähige PLA (cPLA) 
 von Protopasta für den Mäander. Beide wurden in der ANSYS-Materialdatenbank (\emph{Engineering Data}) angelegt. 
 Tabelle~\ref{tab:werkstoffe} fasst die verwendeten Werkstoffkennwerte zusammen.
 
 \myvspace
 
-\noindent Das cPLA besteht aus einer PLA-Matrix mit Leitruß als Füllstoff \cite{beniakResistanceStrengthConductive2022}. 
-Wegen des Druckverfahrens ist es elektrisch anisotrop: Der Hersteller gibt für Protopasta einen spezifischen Widerstand 
-von \SI{30}{\ohm\centi\meter} in der Schichtebene und \SI{115}{\ohm\centi\meter} quer zu den Schichten an 
-\cite{mauriziDynamicMeasurementsUsing2019}. Das cPLA wird deshalb mit einem orthotropen spezifischen Widerstand modelliert. In $x$- und $y$-Richtung (Schichtebene) beträgt er \SI{0.3}{\ohm\meter}, in $z$-Richtung (Schichtnormale) \SI{1.15}{\ohm\meter}. Das PLA von Federkörper und Substrat ist ein elektrischer Isolator und erhält einen sehr hohen spezifischen Widerstand, sodass in der Simulation kein Strom durch diese Bauteile fließt.
+\noindent Beim cPLA ist darauf zu achten, dass es bezüglich des spezifischen Widerstandes aufgrund des 3D-Druckverfahrens kein isotropes Material ist. 
+Entlang der Druckrichtung (z-Richtung) ist der Widerstand höher als in der Schichtebene (x- und y-Richtung). 
+Deshalb wird es in ANSYS mit einem orthotropen spezifischen Widerstand modelliert mit $\rho_x=\rho_y=\SI{0.3}{\ohm\meter}$ und 
+$\rho_z=\SI{1.15}{\ohm\meter}.$ Für das PLA spielt der genaue $\rho$-Wert keine Rolle, er muss nur hoch genug sein, 
+um das cPLA vom Stahl elektrisch zu isolieren.
 
 \myvspace
 
-\noindent Das Elastizitätsmodul des cPLA beträgt \SI{1.231}{\giga\pascal} \cite{crapnellRecycledPETgEmbedded2024}. 
-Seine Zugfestigkeit liegt unter der von reinem PLA, da der Leitruß die Festigkeit herabsetzt \cite{beniakResistanceStrengthConductive2022}. 
-Die Querkontraktionszahl $\nu$ wird in beiden Werkstoffen berücksichtigt, weil die Querkontraktion die 
-simulierte Widerstandsänderung merklich beeinflusst \cite{gooding3DPrintedStrain2017}.
+\noindent Eine weitere Besonderheit besteht darin, dass zusätzlich noch die thermischen Leitfähigkeiten für PLA und cPLA
+angegeben werden müssen, obwohl hier die Wärmewirkung vernachlässigt wird. Dem liegt zugrunde, dass ANSYS ausschließlich
+structural-thermal-electric und nicht structural-electric Simulationen anbietet. 
 
 \begin{table}[htbp]
   \centering
