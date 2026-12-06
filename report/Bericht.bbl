@@ -1,4 +1,4 @@
-\begin{thebibliography}{3}
+\begin{thebibliography}{11}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -26,5 +26,58 @@ Marco Maurizi, Janko Slavič, Filippo Cianetti, Marko Jerman, Joško Valentinči
 \newblock ISSN 1424-8220.
 \newblock \doi{10.3390/s19122661}.
 \newblock URL \url{https://www.mdpi.com/1424-8220/19/12/2661}.
+
+\bibitem[Werkle et~al.()Werkle, Maier, Mayer, and Möhring]{werkleAdditiveManufacturingSensors}
+Kim~Torben Werkle, Walther Maier, Stephen Mayer, and Hans-Christian Möhring.
+\newblock Additive manufacturing of sensors - printing of conductor paths in loaded structures.
+
+\bibitem[Elgeneidy et~al.(2018)Elgeneidy, Neumann, Jackson, and Lohse]{elgeneidyDirectlyPrintableFlexible2018}
+Khaled Elgeneidy, Gerhard Neumann, Michael Jackson, and Niels Lohse.
+\newblock Directly {Printable} {Flexible} {Strain} {Sensors} for {Bending} and {Contact} {Feedback} of {Soft} {Actuators}.
+\newblock \emph{Frontiers in Robotics and AI}, 5:\penalty0 2, February 2018.
+\newblock ISSN 2296-9144.
+\newblock \doi{10.3389/frobt.2018.00002}.
+\newblock URL \url{http://journal.frontiersin.org/article/10.3389/frobt.2018.00002/full}.
+
+\bibitem[Chadda et~al.(2023)Chadda, Dali, Latsch, Sundaralingam, and Kupnik]{chadda3DPrintedStrainGauges2023}
+Romol Chadda, Omar~Ben Dali, Bastian Latsch, Esan Sundaralingam, and Mario Kupnik.
+\newblock {3D}-{Printed} {Strain} {Gauges} {Based} on {Conductive} {Filament} for {Experimental} {Stress} {Analysis}.
+\newblock In \emph{2023 {IEEE} {SENSORS}}, pages 1--4, Vienna, Austria, October 2023. IEEE.
+\newblock ISBN 979-8-3503-0387-2.
+\newblock \doi{10.1109/SENSORS56945.2023.10325276}.
+\newblock URL \url{https://ieeexplore.ieee.org/document/10325276/}.
+
+\bibitem[Gooding and Fields(2017)]{gooding3DPrintedStrain2017}
+Jesse Gooding and Travis Fields.
+\newblock {3D} {Printed} {Strain} {Gauge} {Geometry} and {Orientation} for {Embedded} {Sensing}.
+\newblock In \emph{58th {AIAA}/{ASCE}/{AHS}/{ASC} {Structures}, {Structural} {Dynamics}, and {Materials} {Conference}}, Grapevine, Texas, January 2017. American Institute of Aeronautics and Astronautics.
+\newblock ISBN 978-1-62410-453-4.
+\newblock \doi{10.2514/6.2017-0350}.
+\newblock URL \url{https://arc.aiaa.org/doi/10.2514/6.2017-0350}.
+
+\bibitem[Jasper(2026)]{jasperResearchDevelopment3D2026}
+Elshada Jasper.
+\newblock Research and {Development} of {3D} {Printed} {Strain} {Sensors} for {Structural} {State} and {Health} {Monitoring}.
+\newblock 2026.
+
+\bibitem[Stano et~al.(2024)Stano, Sayah, Smith, and Fleck]{stanoEffectProcessParameters2024}
+Gianni Stano, Neshat Sayah, Douglas~E. Smith, and Trevor~J. Fleck.
+\newblock Effect of {Process} {Parameters} in {Additively} {Manufactured} {Sensors} prepared via {Material} {Extrusion} {Processes}: {Correlation} among {Electrical}, {Mechanical} and {Microstructure} {Properties}.
+\newblock \emph{Additive Manufacturing Letters}, 9:\penalty0 100194, April 2024.
+\newblock ISSN 27723690.
+\newblock \doi{10.1016/j.addlet.2024.100194}.
+\newblock URL \url{https://linkinghub.elsevier.com/retrieve/pii/S2772369024000033}.
+
+\bibitem[Rossetti et~al.()Rossetti, Borghetti, and Serpelloni]{rossettiAerosolJetPrintedPhotonically}
+Lorenzo Rossetti, Michela Borghetti, and Mauro Serpelloni.
+\newblock Aerosol-{Jet} {Printed} and {Photonically} {Cured} {Sensors} {Embedded} in {3D} {Printed} {Smart} {Orthoses}: {A} {Preliminary} {Study}.
+
+\bibitem[Minetola and Giubilini(2024)]{minetolaPreliminaryStudyMultimaterial2024}
+Paolo Minetola and Alberto Giubilini.
+\newblock A preliminary study on multi-material fused filament fabrication of an embedded strain gauge for low-cost real-time monitoring of part strain.
+\newblock \emph{Progress in Additive Manufacturing}, 9\penalty0 (6):\penalty0 2273--2290, December 2024.
+\newblock ISSN 2363-9512, 2363-9520.
+\newblock \doi{10.1007/s40964-024-00582-4}.
+\newblock URL \url{https://link.springer.com/10.1007/s40964-024-00582-4}.
 
 \end{thebibliography}

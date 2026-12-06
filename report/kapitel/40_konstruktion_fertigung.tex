@@ -186,4 +186,76 @@ eine physikalische Bedeutung für die Simulation hat. % TODO: physics region erw
 
 \section{Kontaktierung und Nachbearbeitung}
 \label{sec:kontaktierung}
-\todo{Elektrische Anschlüsse (Leitkleber, Klemmen, Leitlack), Aushärtung, Qualitätsprüfung (Ausgangswiderstand).}
+
+\noindent Der Mäander wird über zwei Kontaktflächen an die Messschaltung angeschlossen. Die Qualität dieser elektrischen Verbindung
+beeinflusst die Messung direkt: Ein Übergangswiderstand, der sich mit Druck, Temperatur oder Kabelbewegung ändert, ist von einer
+echten Widerstandsänderung des Mäanders nicht zu unterscheiden. In der Literatur hängt es vom Kontaktierungsverfahren ab, ob das Messsignal
+rauscht oder stabil ist \cite{werkleAdditiveManufacturingSensors}. Für die Auswahl wird daher untersucht, wie andere Arbeiten leitfähiges PLA kontaktieren.
+
+\myvspace
+
+\noindent Normales Löten ist bei leitfähigem PLA nicht möglich, da die Löttemperatur weit über der Erweichungstemperatur des Kunststoffs liegt.
+Elgeneidy et al. geben zudem an, dass ihr leitfähiges PLA nicht direkt an Kupfer- oder Silberdrähte gelötet werden kann \cite{elgeneidyDirectlyPrintableFlexible2018}.
+Tabelle~\ref{tab:kontaktierung_literatur} fasst die in der Literatur verwendeten Verfahren zusammen.
+
+\begin{table}[htbp]
+  \centering
+  \caption{In der Literatur verwendete Kontaktierungsverfahren für leitfähiges PLA}
+  \label{tab:kontaktierung_literatur}
+  \small
+  \begin{tabularx}{\textwidth}{@{}p{0.27\textwidth}p{0.21\textwidth}X@{}}
+    \toprule
+    Verfahren & Quelle & Befund \\
+    \midrule
+    Kupferdraht mit Lötkolben in die Kontaktfläche eingeschmolzen
+      & \cite{chadda3DPrintedStrainGauges2023, gooding3DPrintedStrain2017}
+      & Standardverfahren in den nächstliegenden Arbeiten; der Kunststoff schmilzt um den Draht. \\
+    Draht mit zusätzlichem leitfähigem Filament eingeschmolzen (Kolben ca.\ \SI{350}{\degreeCelsius})
+      & \cite{jasperResearchDevelopment3D2026}
+      & Stabile und wiederholbare Widerstandswerte, bestes Verfahren im dortigen Vergleich. \\
+    Eingeschmolzener Draht, Leitlack, Lot, Einbaubuchsen
+      & \cite{werkleAdditiveManufacturingSensors}
+      & Leitlack gut für kurze Messungen, aber nicht für Dauermessungen; eingeschmolzene Drähte stabiler. \\
+    Silberlack zwischen Kontaktfläche und Anschlussdraht
+      & \cite{mauriziDynamicMeasurementsUsing2019}
+      & Verringert den Übergangswiderstand; Kontakte liegen in einer dehnungsfreien Zone. \\
+    Silberpaste auf der Kontaktfläche, darauf Kupferklebeband mit angelöteten Drähten
+      & \cite{stanoEffectProcessParameters2024}
+      & Eingesetzt, um den Kontakt aus der Widerstandsmessung herauszuhalten. \\
+    Leitepoxid (\SI{5}{\hour} bei \SI{50}{\degreeCelsius}), zwei Drähte pro Fläche
+      & \cite{rossettiAerosolJetPrintedPhotonically}
+      & Niedrige Aushärtetemperatur, daher unkritisch für PLA. \\
+    Metallstift in eine ausgesparte Vertiefung gesetzt
+      & \cite{minetolaPreliminaryStudyMultimaterial2024}
+      & Ca.\ \SI{2}{\milli\meter} lange Lücke in der letzten Schicht dient als Sitz für den Stift. \\
+    Leitfähiger Faden um die Kontaktfläche gewickelt, mit Heißkleber fixiert
+      & \cite{elgeneidyDirectlyPrintableFlexible2018}
+      & Metallklemmen waren instabil, da Drahtbewegungen die dünnen Bahnen störten; der Faden löste das Problem. \\
+    Kupferklebeband
+      & \cite{jasperResearchDevelopment3D2026}
+      & Instabil, da kleine Bewegungen zwischen Draht und Klebeband zu Schwankungen führen. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\noindent Aus der Literatur ergeben sich damit zwei Verfahren, die sich bewährt haben: das Einschmelzen eines Kupferdrahts in die Kontaktfläche
+\cite{chadda3DPrintedStrainGauges2023, gooding3DPrintedStrain2017, jasperResearchDevelopment3D2026} und, für schnelle Tests, Leitlack oder
+Leitepoxid \cite{werkleAdditiveManufacturingSensors, rossettiAerosolJetPrintedPhotonically}. Klemmen und Klebeband gelten dagegen als instabil
+\cite{elgeneidyDirectlyPrintableFlexible2018, jasperResearchDevelopment3D2026}. Dieser Befund passt zur Erfahrung, dass bei leitfähigem PLA
+vor allem die zeitliche Stabilität des Kontakts entscheidend ist und weniger sein absoluter Wert.
+
+\myvspace
+
+\noindent Der Mäander hat einen Widerstand im Bereich von einigen zehn Kiloohm (vgl.\ Abschnitt~\ref{sec:fem_simulation}). Ein Übergangswiderstand von wenigen Ohm
+ist dagegen vernachlässigbar, weshalb eine Zweileitermessung ausreicht; Rossetti et al. benötigten eine Vierleitermessung nur, weil ihre
+Sensoren mit \SIrange{26}{75}{\ohm} sehr niederohmig sind \cite{rossettiAerosolJetPrintedPhotonically}. Die Kontaktflächen werden zudem außerhalb der gedehnten Zone
+angeordnet \cite{mauriziDynamicMeasurementsUsing2019}, und die Anschlussdrähte werden mechanisch entlastet, etwa durch Fixieren am Federkörper, damit
+Kabelbewegungen nicht auf die dünnen Bahnen wirken \cite{elgeneidyDirectlyPrintableFlexible2018}.
+
+\myvspace
+
+\noindent Welches Verfahren für den Kraftsensor verwendet wird, soll ein Vorversuch mit Probestreifen klären. Verglichen werden ein in die Kontaktfläche
+eingeschmolzener Draht, derselbe Draht mit zusätzlichem Protopasta, Silberleitlack bzw.\ Leitepoxid sowie eine Schraubklemme auf einer breiten
+Kontaktfläche als Referenz. Bewertet werden der Übergangswiderstand und seine Stabilität nach einer Stunde, nach mehrfachem Biegen und am Folgetag.
+\todo{Ergebnis des Vorversuchs und gewähltes Verfahren ergänzen. Nachbearbeitung (Aushärtung, Zugentlastung) und Qualitätsprüfung des Ausgangswiderstands beschreiben.}
+
