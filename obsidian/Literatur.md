@@ -11,12 +11,12 @@ Back to [[Home]] · PDFs in `literature/`, full table with download script in `l
 ## Quick comparison
 | Paper | Material | Build | R0 | k | Lin. / hyst. | Circuit |
 |---|---|---|---|---|---|---|
-| [[#Chadda et al. 2023]] | Protopasta on PLA substrate | glued on steel | 18.7 kΩ | **8.3** | ±4 % / creep | DMM |
-| [[#Gooding et al.]] | graphene PLA in PLA | embedded | not checked (old note: ≈ 4.5 kΩ) | – | 5–6 % / ~20 % | voltage divider |
-| [[#Maurizi et al. 2019]] | Protopasta in PLA | embedded, dual extrusion | – | 1.7–3.2 | linear | voltage divider |
-| [[#Jasper 2026]] | Protopasta / Filaflex on PLA | printed on | 273 kΩ pad-to-pad | 0.4–1.3 | – | full bridge, NI 9237 |
-| [[#Elgeneidy et al. 2018]] | conductive PLA in NinjaFlex | embedded | tens of kΩ (bridge R = 24 kΩ) | – | – | bridge + amplifier |
-| [[#Lanzolla et al. 2022]] | PLA + CB + CNT | embedded | – | 0.077 Ω/g | hysteresis, temp. | dummy compensation |
+| [[#Chadda et al. 2023]] – *3D-Printed Strain Gauges Based on Conductive Filament for Experimental Stress Analysis* | Protopasta on PLA substrate | glued on steel | 18.7 kΩ | **8.3** | ±4 % / creep | DMM |
+| [[#Gooding et al.]] – *3D Printed Strain Gauge Geometry and Orientation for Embedded Sensing* | graphene PLA in PLA | embedded | not checked (old note: ≈ 4.5 kΩ) | – | 5–6 % / ~20 % | voltage divider |
+| [[#Maurizi et al. 2019]] – *Dynamic Measurements Using FDM 3D-Printed Embedded Strain Sensors* | Protopasta in PLA | embedded, dual extrusion | – | 1.7–3.2 | linear | voltage divider |
+| [[#Jasper 2026]] – *Research and development of 3D printed strain sensors for structural state and health monitoring* | Protopasta / Filaflex on PLA | printed on | 273 kΩ pad-to-pad | 0.4–1.3 | – | full bridge, NI 9237 |
+| [[#Elgeneidy et al. 2018]] – *Directly Printable Flexible Strain Sensors for Bending and Contact Feedback of Soft Actuators* | conductive PLA in NinjaFlex | embedded | tens of kΩ (bridge R = 24 kΩ) | – | – | bridge + amplifier |
+| [[#Lanzolla et al. 2022]] – *Additive Manufacturing for Sensors: Piezoresistive Strain Gauge with Temperature Compensation* | PLA + CB + CNT | embedded | – | 0.077 Ω/g | hysteresis, temp. | dummy compensation |
 
 ## Chadda et al. 2023
 *3D-Printed Strain Gauges Based on Conductive Filament for Experimental Stress Analysis* (TU Darmstadt). **Most useful paper for our design.**
