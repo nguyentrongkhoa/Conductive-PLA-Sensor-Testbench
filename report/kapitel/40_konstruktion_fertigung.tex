@@ -177,37 +177,12 @@ Dafür wird hier arbiträr die Oberfläche des cPLA-Kraftsensors auf \SI{22}{\de
 eine physikalische Bedeutung für die Simulation hat. % TODO: physics region erwähnen?
 
 \subsection{Ergebnisse}
-\noindent Tabelle~\ref{tab:fem_ergebnisse} fasst die wichtigsten Ergebnisse bei der Maximalkraft von \SI{100}{\newton} zusammen. 
-Die Reaktionskraft an der Einspannung beträgt ebenfalls \SI{100}{\newton}, die Last wird im Modell also korrekt aufgebracht. 
-Die größte Dehnung tritt im Messgitter auf. Im Federkörper bleibt die Vergleichsspannung unter der Streckgrenze, 
-der Sicherheitsfaktor gegen Fließen ist mit \num{1.14} jedoch gering. Aus der Spannung von \SI{22.5}{\volt} bei einem Strom von 
-\SI{1}{\milli\ampere} ergibt sich für das Messgitter ein Grundwiderstand $R_0$ von etwa \SI{22.5}{\kilo\ohm}.
-\todo{Relative Widerstandsänderung $\Delta R / R_0$ und $k$-Faktor aus der Simulation ergänzen.}
 
-\begin{table}[htbp]
-  \centering
-  \caption{Wichtigste Simulationsergebnisse bei $F = \SI{100}{\newton}$ (Variante \texttt{sensor\_15a})}
-  \label{tab:fem_ergebnisse}
-  \small
-  \begin{tabularx}{\textwidth}{@{}Xr@{}}
-    \toprule
-    Größe & Wert \\
-    \midrule
-    Reaktionskraft an der Einspannung & \SI{100}{\newton} \\
-    Maximale Gesamtverformung & \SI{2.22}{\milli\meter} \\
-    Maximale Vergleichsdehnung (im Messgitter) & \SI{2.17}{\milli\meter\per\meter} \\
-    Mittlere Vergleichsdehnung (alle Körper) & \SI{0.63}{\milli\meter\per\meter} \\
-    Maximale Vergleichsspannung & \SI{219}{\mega\pascal} \\
-    Minimaler Sicherheitsfaktor gegen Fließen (Federkörper) & \num{1.14} \\
-    Maximale Spannung am Messgitter bei \SI{1}{\milli\ampere} & \SI{22.5}{\volt} \\
-    Grundwiderstand $R_0$ des Messgitters & \SI{22.5}{\kilo\ohm} \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
 
 \section{Fertigung}
 \label{sec:fertigung}
-\todo{Drucker (Raise3D Pro2), Mehrmaterialdruck, Slicer-Einstellungen, Druckorientierung. Parameter als Tabelle (Anhang~\ref{app:druckparameter}).}
+
+% TODO: Parameter als Tabelle (Anhang~\ref{app:druckparameter}).}
 
 \section{Kontaktierung und Nachbearbeitung}
 \label{sec:kontaktierung}

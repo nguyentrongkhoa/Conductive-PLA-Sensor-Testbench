@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Literatur.md",
+                "file": "Kontaktierung und Kleben.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Literatur"
+              "title": "Kontaktierung und Kleben"
             }
           },
           {
@@ -233,10 +233,10 @@
   },
   "active": "bab638533413f58f",
   "lastOpenFiles": [
+    "Literatur.md",
     "Messverstärker.md",
     "Lessons Learned.md",
     "Untitled.md",
-    "Literatur.md",
     "Simulation ANSYS.md",
     "Implementation.md",
     "TODO.md",
