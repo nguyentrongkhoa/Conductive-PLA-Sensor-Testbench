@@ -69,12 +69,22 @@ Dokumentstatus & Abgabe Version 1.0 am 10.12.2026\\ \hline
 \tableofcontents
 \clearpage
 
-\section{Einführung in das Projekt}
-Dieses Pflichtenheft beschreibt, \textbf{wie} und \textbf{womit} das Projektteam die Anforderungen des Auftraggebers umsetzt (vgl. DIN 69901-5). Es ist die abgestimmte Grundlage für die Realisierung, für die Vorführung des Funktionsmusters am 17.12.2026 und für die Endabnahme mit dem technischen Bericht am 28.01.2027.
+\section{Einleitung}
 
-\textbf{Projektziel:} Bis zum 17.12.2026 wird ein Dehnungsmessstreifen (DMS) aus leitendem PLA als Kraftsensor entwickelt und additiv gefertigt. Zusätzlich wird ein Kraft-Weg-Messplatz aufgebaut, mit dem der Sensor charakterisiert wird. Der Sensor soll Kräfte bis 100 N mit einer Auflösung von höchstens 2 N erfassen. Der Messplatz erweitert die Laborkapazität des FB VII und dient als Demonstrator in der Lehre.
+Dieses Pflichtenheft beschreibt, \textbf{wie} und \textbf{womit} das Projektteam die Anforderungen des Auftraggebers 
+im Rahmen des Projekts "Kraftsensor aus leitendem PLA" umsetzt. Es orientiert sich an der DIN 69901-5 und 
+dient als Grundlage für die Realisierung, für die Vorführung des Funktionsmusters am 17.12.2026 sowie 
+für die Endabnahme mit dem technischen Bericht am 28.01.2027.
 
-\textbf{Lieferumfang} (siehe Tabelle 1):
+\section{Projektbeschreibung}
+
+Es handelt sich bei diesem Projekt um die Realisierung und Vermessung eines Kraftsensors aus additiv
+gefertigtem leitendem PLA. Der Kraftsensor soll in der Lage sein, Kräfte bis 100 N mit einer Auflösung von maximal 5 N zu erfassen.
+Dabei muss der Sensors hinsichtlich Zuverlässigkeit und Reproduzierbarkeit durch Messungen von Linearitäts- und Hysteresenfehler
+charakterisiert werden. Das aus diesem Projekt resultierende Endprodukt soll schließlich als Demonstrator in der Lehre
+eingesetzt werden.  
+
+\textbf{Lieferumfang}:
 
 {\small\renewcommand{\arraystretch}{1.25}
 \begin{longtable}{|p{0.046\linewidth}|p{0.445\linewidth}|p{0.404\linewidth}|}
@@ -88,14 +98,18 @@ L5 & Dokumentation: Pflichtenheft, Anforderungsliste, Projektplan, technischer B
 \caption{Lieferumfang}\\
 \end{longtable}}
 
-\section{Beschreibung der Ausgangssituation (Ist-Zustand)}
+\section{Ausgangssituation}
 \begin{itemize}
-  \item Im Labor B402L ist ein Kraft-Weg-Messplatz vorhanden, der \textbf{nicht mehr funktionstüchtig} ist. Es gibt daher keinen Messaufbau, mit dem Studierende eigene Kraftsensoren prüfen können.
-  \item Elgeneidy et al. (2018) zeigen, dass sich aus leitendem PLA im FDM-Verfahren druckbare Dehnungssensoren herstellen lassen. Für die Fertigung im Labor liegen noch keine Erfahrungswerte vor (Grundwiderstand, k-Faktor, Kontaktierung).
-  \item Leitendes PLA (Protopasta, 1,75 mm) und FDM-Drucker sind im Labor verfügbar. Ein erster CAD-Entwurf mit drei Sensorvarianten liegt vor (Stand 18.11.2026).
-  \item Rahmenbedingungen: Sachbudget höchstens 200 €, Bestellschluss 05.11.2026, Labornutzung nur donnerstags 12:15–14:30 Uhr.
+  \item Im Labor B 001 ist ein Kraft-Weg-Messplatz vorhanden, der \textbf{nicht mehr funktionstüchtig} ist.  
+  \item Raise2Pro FDM-Drucker mit Dual-Extruder ist im Labor B 001 verfügbar und bereits mit PLA sowie leitfähigem PLA 
+        (von der Marke Protopasta) ausgestattet. Von jedem Filament sind schätzungsweise 700 g übrig (Stand 18.11.2026).
+  \item Es liegen bereits 3D-gedruckte Prototypen für den Kraftsensor vor, die jedoch mangels Dokumentation und Messungen nicht
+        weiterverwertet werden können.
+  \item Ein DMS-Brückenmessverstärker vom Typ GSV-3USB ist ebenfalls vorhanden. 
+  \item Als Literatur wurden vom Prof. Dr. Pietsch das Paper von Elgeneidy et al. (2018) sowie die Masterarbeit von Jasper 
+        zur Verfügung gestellt.
 \end{itemize}
-\section{Aufgabenstellung (Soll-Zustand)}
+\section{Aufgabenstellung}
 Nach Projektende steht im Labor ein funktionsfähiger Messplatz, an dem Studierende ohne Hilfe eine Messung durchführen können:
 
 {\small\renewcommand{\arraystretch}{1.25}
@@ -109,8 +123,6 @@ Nach Projektende steht im Labor ein funktionsfähiger Messplatz, an dem Studiere
 5  Speichern & Die Messdaten werden als CSV mit Datum und Parametern gespeichert (Prüfprotokoll). \\ \hline
 \caption{Soll-Ablauf einer Messung}\\
 \end{longtable}}
-
-\textbf{Abgrenzung (nicht im Lieferumfang):} motorischer Antrieb, Temperaturkammer, Zertifizierung als Messmittel, Serienfertigung der Sensoren.
 
 \section{Schnittstellen}
 \begin{center}\includegraphics[width=\linewidth]{schnittstellen.png}\end{center}
@@ -128,8 +140,6 @@ S6 & STM32 $\leftrightarrow$ PC & Daten (USB, virtueller COM-Port) & Text/CSV-Ze
 S7 & PC-Software $\leftrightarrow$ Bediener & Software (MMS) & GUI: Start/Stopp, Tara, Kalibrierung, Export & Nunez \\ \hline
 \caption{Schnittstellen}\\
 \end{longtable}}
-
-\textbf{Prüfung der Schnittstellen:} Jede Schnittstelle wird bei der Integration einzeln getestet (z. B. S6: Datenstrom 10 min ohne Verbindungsabbruch). Nach einem Verbindungsabbruch wird die Messung in der Software neu gestartet; die bis dahin aufgenommenen Daten bleiben gespeichert.
 
 \section{Anforderungen an die Systemtechnik}
 Die vollständigen Anforderungen stehen in der Anforderungsliste (AL). Die wichtigsten, prüfbaren Werte sind hier zusammengefasst. F = Festforderung, Z = Zielforderung, W = Wunsch.
