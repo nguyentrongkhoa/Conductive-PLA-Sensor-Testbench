@@ -88,7 +88,7 @@ eingesetzt werden.
 
 \subsection{Lieferumfang}
 
-In Abstimmung mit dem Auftraggeber und auf Grundlage des Lastenhefts (Kapitel 5.1 und 6) haben sich folgende Liefergegenstände ergeben:
+In Abstimmung mit dem Auftraggeber und auf Grundlage des Lastenhefts haben sich folgende Liefergegenstände ergeben:
 
 {\small\renewcommand{\arraystretch}{1.25}
 \begin{longtable}{|p{0.046\linewidth}|p{0.445\linewidth}|p{0.404\linewidth}|}
@@ -213,131 +213,61 @@ Die im Lastenheft gestellten Anforderungen wurden verfeinert und in der untenste
 \anf{12.2}{Die Projektdokumentation muss Bericht, Zeichnungen, Schaltpläne und Quellcode enthalten.}{}{}{}{}{F}{Projektantrag}
 \end{longtable}}
 
-
 \section{Projektumsetzung}
-
-\subsection{Projektorganisation und Vorgehen}
-
-Das Projekt wird im Wintersemester 2026/27 von einem Zweierteam bearbeitet. Betreuer und Auftraggeber ist Prof. Dr.-Ing. Karsten Pietsch. 
-Die Aufgaben sind nach den Fachkenntnissen im Team verteilt (Tabelle~\ref{tab:rollen}); Projektmanagement, Dokumentation und Versuche werden gemeinsam bearbeitet.
-
-{\small\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{|p{0.20\linewidth}|p{0.25\linewidth}|p{0.43\linewidth}|}
-\hline
-\cellcolor{kopf}\textbf{Name} & \cellcolor{kopf}\textbf{Rolle} & \cellcolor{kopf}\textbf{Schwerpunkte} \\ \hline\endhead
-Khoa Nguyen & Elektronikentwicklung und Programmierung & Messschaltung, Mikrocontroller (STM32), Firmware, Mess- und Auswertesoftware, Schaltplan \\ \hline
-Joffre Nunez Rodriguez & CAD-Konstruktion und Fertigung & Konstruktion in Creo Parametric, 3D-Druck, FEM-Simulation, Zeichnungssatz \\ \hline
-\caption{Rollen im Projektteam}\label{tab:rollen}\\
-\end{longtable}}
-
-Das Vorgehen gliedert sich in Anforderungsklärung, Konzeption, Entwurf und Simulation, Fertigung, Inbetriebnahme sowie Verifikation. 
-Zunächst werden die Teilsysteme (Sensor, Messkette, Software, Messplatz) einzeln aufgebaut und getestet. Anschließend wird das Gesamtsystem 
-in Betrieb genommen, verifiziert und optimiert. Die Labornutzung ist laut Projektantrag auf die Übungszeiten (donnerstags 12:15 bis 14:30 Uhr) beschränkt; 
-Druck- und Messvorgänge sind im Projektplan entsprechend mit mehreren Tagen angesetzt.
-
-Die Arbeit ist in fünf Arbeitspakete gegliedert (Tabelle~\ref{tab:ap}), die am 12.11.2026 (M3) vorgestellt wurden und im Dokument „Beschreibung der Arbeitspakete“ 
-im Einzelnen beschrieben sind. Im Projektplan (Abschnitt~\ref{sec:terminplanung}) sind sie in neun Projektphasen mit insgesamt 53 Vorgängen weiter untergliedert.
-
-{\small\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{|p{0.05\linewidth}|p{0.27\linewidth}|p{0.38\linewidth}|p{0.15\linewidth}|}
-\hline
-\cellcolor{kopf}\textbf{AP} & \cellcolor{kopf}\textbf{Bezeichnung} & \cellcolor{kopf}\textbf{Inhalt} & \cellcolor{kopf}\textbf{Verantwortlich} \\ \hline\endhead
-AP 1 & Projektmanagement, Konzeption und Anforderungsanalyse & Lasten- und Pflichtenheft, Anforderungsliste, Stand der Technik, Schnittstellen, Zeit- und Budgetplanung & Beide \\ \hline
-AP 2 & Mechanische Konstruktion und CAD & CAD-Modelle von Sensor, Substrat, Verformungskörper und Probenhalterung, 3D-Druck der Prototypen, Beschaffung mechanischer Komponenten & Nunez Rodriguez \\ \hline
-AP 3 & Elektrotechnik und Sensoranbindung & Kontaktierung der Sensoren, Wheatstone-Brücke, Verkabelung, Signalverstärkung, Anbindung an den Mikrocontroller & Nguyen \\ \hline
-AP 4 & Softwareentwicklung und Steuerung & Firmware zur Datenerfassung und Motorsteuerung, Echtzeitanzeige der Kennlinie, Filter- und Kalibrieralgorithmen & Nguyen \\ \hline
-AP 5 & Systemintegration, Kalibrierung und Dokumentation & Inbetriebnahme des Gesamtsystems, Kalibrierung mit Referenzlasten, Versuche, technischer Bericht, Bedienungsanleitung, Übergabe an das Labor & Beide \\ \hline
-\caption{Arbeitspakete}\label{tab:ap}\\
-\end{longtable}}
-
-Die wichtigsten Projektrisiken und die geplanten Gegenmaßnahmen sind in Tabelle~\ref{tab:risiken} zusammengestellt (W.\ = Eintrittswahrscheinlichkeit, A.\ = Auswirkung).
-
-{\small\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{|p{0.05\linewidth}|p{0.36\linewidth}|p{0.07\linewidth}|p{0.07\linewidth}|p{0.30\linewidth}|}
-\hline
-\cellcolor{kopf}\textbf{Nr.} & \cellcolor{kopf}\textbf{Risiko} & \cellcolor{kopf}\textbf{W.} & \cellcolor{kopf}\textbf{A.} & \cellcolor{kopf}\textbf{Gegenmaßnahme} \\ \hline\endhead
-R1 & Kontaktierung des PLA-Sensors unzuverlässig (Übergangswiderstand, Drift) & hoch & hoch & Mehrere Kontaktvarianten früh testen, Vorgehen nach Elgeneidy et al. \\ \hline
-R2 & Widerstandsänderung zu klein, starkes Rauschen & mittel & hoch & Wheatstone-Brücke, Verstärker, digitale Filter \\ \hline
-R3 & Lieferverzug von Bauteilen & mittel & mittel & Früh bestellen, Alternativen aus dem Labor \\ \hline
-R4 & Zeitknappheit oder Abwesenheit eines Teammitglieds & mittel & mittel & Pufferzeiten, klare Aufgabenverteilung, gemeinsame Dokumentation \\ \hline
-R5 & Budgetüberschreitung & gering & mittel & Reserve einplanen, vorhandene Laborteile nutzen \\ \hline
-\caption{Projektrisiken (aus dem Projektantrag)}\label{tab:risiken}\\
-\end{longtable}}
 
 \subsection{Technisches Konzept}
 
 \subsubsection{Funktionsprinzip}
 
-Der Kraftsensor nutzt den piezoresistiven Effekt von leitfähigem PLA (cPLA): Eine Dehnung $\varepsilon$ ändert den elektrischen Widerstand des Sensors, 
-wobei die relative Widerstandsänderung über die Dehnungsempfindlichkeit $k$ mit der Dehnung zusammenhängt, $\Delta R / R_0 = k \cdot \varepsilon$. 
-Die zu messende Kraft $F$ wirkt auf die Krafteinleitungsfläche am freien Ende eines einseitig eingespannten, rechteckigen Verformungskörpers aus Stahl und biegt diesen. 
-In der Nähe der Einspannung ist ein PLA-Substrat aufgeklebt, das den mäanderförmigen Sensor aus cPLA trägt und elektrisch vom Stahl isoliert. 
-Die Verformung des Balkens dehnt den Mäander, sodass sich sein Widerstand vom Grundwiderstand $R_0$ auf $R_0 + \Delta R_0$ ändert (Bild~\ref{fig:konzept}).
+Nach Abwägen der im technischen Bericht beschriebenen möglichen Lösungsansätze hat sich das Projektteam entschieden,
+den in Abbildung \ref{fig:konzept} dargestellten Aufbau zu realisieren. Dieser dreiteilige Aufbau besteht aus dem 
+Verformungskörper aus Stahl, dem PLA-Substrat und dem eigentlichen Sensorelement aus leitfähigem PLA (cPLA).  
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{bilder/Konzept.pdf}
-  \caption{Schematische Darstellung des Sensorkonzepts mit Verformungskörper, Mäandersensor und Messbrücke}\label{fig:konzept}
+  \caption{Kraftsensorkonzept}\label{fig:konzept}
 \end{figure}
 
-Der Sensor bildet zusammen mit drei Festwiderständen $R_0$ eine Wheatstone-Viertelbrücke, die die Widerstandsänderung in die Brückenspannung $U_\mathrm{A}$ umsetzt. 
-Ein Messverstärker mit dem Verstärkungsfaktor $G$ verstärkt diese Spannung. Nach der Digitalisierung berechnet die Auswertesoftware am PC mit einer Kalibrierfunktion 
-die Kraft in Newton und zeigt sie an (AL~1.1 bis 1.3, 6.3).
+Eine unbekannte Kraft $F$ greift auf die fest definierte Krafteinleitungsfläche an und biegt dadurch den Verformungskörper. Die
+daraus resultierende Dehnung $\varepsilon$ überträgt sich über Klebverbindung auf das Substrat und Sensorelement, welche 
+mithilfe Dual-Extrusion zusammen gedruckt werden. Dabei dient das PLA-Substrat mit seinem sehr hohen spezifischen Widerstand
+als elektrische Isolation, sodass eine Widerstandsmessung am Sensorelement erst möglich ist. Die übertragene Dehnung verursacht beim cPLA eine relative Widerstandsänderung
+$\frac{\Delta R}{R_0}$, die in einer Wheatstone'schen Brückenschaltung in eine entsprechende Spannung $U_\text{Br}$ umgesetzt wird.  
+Durch einen Brückenmessverstärker kann $U_\text{Br}$ am PC ausgewertet werden, was Rückschlüsse 
+auf $F$ gestattet.
 
-\subsubsection{Sensorelement und Verformungskörper}
+\subsubsection{CAD-Entwurf des Gesamtsystems}
 
-Die Messstruktur ist ein Mäander aus leitfähigem PLA der Marke Protopasta. Sie wird in Creo Parametric parametrisiert modelliert (unter anderem Anzahl, Breite und Abstand der Schenkel, 
-aktive Länge sowie Lage der Start- und Endschleife), damit sich Geometrievarianten für die Untersuchung einfach erzeugen lassen. Das Substrat ist eine rechteckige PLA-Platte mit einer Aussparung 
-in Form des Mäanders, in die der Sensor eingebettet wird. Sensor und Substrat werden getrennt gedruckt und anschließend auf den Verformungskörper geklebt. 
-Über den Parameter \texttt{SUBSTRATE\_OFFSET} wird der Abstand des Substrats zur Einspannfläche festgelegt und damit die Dehnung im Mäander gezielt eingestellt (Bild~\ref{fig:gesamt}). 
-Der Grundwiderstand $R_0$ liegt nach den bisherigen Rechnungen im Bereich einiger zehn Kiloohm. Der Verformungskörper muss den Messbereich von 0 bis 100~N 
-ohne nennenswerte bleibende Verformung aufnehmen (AL~3.1, 3.2).
+Die Messstruktur ist ein Mäander aus leitfähigem PLA der Marke Protopasta. Sie wird im CAD-System Creo Parametric parametrisiert modelliert 
+damit sich Geometrievarianten für die Untersuchung einfach erzeugen lassen. Anschließend werden FEM-Simulationen in der Software
+ANSYS durchgeführt, damit u.A. Widerstandsmessungen nach der Fertigung kritisch beurteilt werden können. Diese Simulationen
+werden wiederum duruch analytische Handrechnungen unterstützt.     
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.8\linewidth]{bilder/Gesamt.png}
-  \caption{Baugruppe aus Verformungskörper, PLA-Substrat und Kraftsensor (CAD-Modell)}\label{fig:gesamt}
+  \caption{CAD-Modell des Gesamtsystems}\label{fig:gesamt}
 \end{figure}
 
-\subsubsection{Auslegung und FEM-Simulation}
+\subsubsection{Messaufbau}
 
-Damit nur Prototypen mit den gewünschten Eigenschaften (Grundwiderstand $R_0$, relative Widerstandsänderung $\Delta R / R_0$, Dehnungsempfindlichkeit $k$) gefertigt werden müssen, 
-wird das dreiteilige Gesamtsystem vorab in ANSYS (Version 2026~R1) als gekoppelte Struktur-Elektrik-Simulation (\texttt{Coupled-Field-Static}) berechnet. 
-Die Geometrie wird als STEP-Datei aus Creo exportiert, weil die ANSYS-Schnittstelle nur Creo-Versionen bis Creo~12 unterstützt, im Projekt aber Creo 13 eingesetzt wird. 
-Das cPLA wird wegen des Druckverfahrens als orthotropes Material modelliert (spezifischer Widerstand in der Schichtebene \SI{0.3}{\ohm\meter}, in Druckrichtung \SI{1.15}{\ohm\meter}). 
-Die Last steigt in der Simulation linear bis \SI{100}{\newton}; am Sensor wird ein konstanter Strom von \SI{1}{\milli\ampere} eingeprägt, sodass sich der Widerstand direkt aus der Spannung ergibt. 
-Die Simulationsergebnisse werden durch analytische Handrechnungen plausibilisiert und später mit den Messergebnissen verglichen. Die Ergebnisse dokumentiert der technische Bericht.
+Als Messverstärker dient der im Labor B 001 vorhandene GSV-3USB. Er verfügt über eine entsprechende Software mit u.A.
+Kalibrierfunktion und Echtzeitanzeige der zu messenden Kraft. Eine große Schwierigkeit dabei stellt die Verbindung
+zwischen dem Messverstärker und dem Sensorelement selbst. Da der gemessene Widerstand nämlich von der Kontaktierung stark 
+abhängt, muss das Projektteam verschiedene Kontaktierungsmöglichkeiten aus der Literatur untersuchen und diejenige auswählen, 
+die den geringsten Einfluss auf die Messung hat. 
 
-\subsubsection{Fertigung und Kontaktierung}
+Damit der Bedarf entfällt, nach jeder Messung eine Nullpunktkalibrierung durchführen zu müssen (s. Anforderung 1.4), 
+wird das zu messende Sensorelement um 3 baugleiche Sensorelemente ergänzt, die unbelastet sind. Es bleibt jedoch 
+zu klären, wie die fertigungs- sowie kontaktierungsbedingte Widerstandsstreuung ausfällt. 
 
-Die Sensoren werden im FDM-Verfahren auf dem Raise3D Pro2 des Labors B 001 aus leitfähigem PLA von Protopasta (Filamentdurchmesser \SI{1.75}{\milli\meter}) gedruckt; 
-das Substrat besteht aus normalem PLA (AL~7.1). Druckparameter wie Temperatur, Geschwindigkeit und Infill werden dokumentiert (AL~7.2). 
-Um die Streuung bewerten zu können, werden mindestens fünf baugleiche Sensorelemente gefertigt (AL~7.3).
-
-Die elektrische Kontaktierung ist ein zentrales Risiko (R1), weil sich ein Übergangswiderstand, der von Druck, Temperatur oder Kabelbewegung abhängt, nicht von einer echten Widerstandsänderung des Mäanders unterscheiden lässt. 
-Normales Löten scheidet bei cPLA aus. In der Literatur (unter anderem Elgeneidy et al., 2018, und die Masterarbeit von Jasper) haben sich eingeschmolzene Kupferdrähte bewährt, während Klemmen und Kupferklebeband als instabil gelten. 
-In einem Vorversuch mit Probestreifen werden deshalb ein eingeschmolzener Draht, derselbe Draht mit zusätzlichem Protopasta, Silberleitlack bzw.\ Leitepoxid sowie eine Schraubklemme als Referenz verglichen. 
-Bewertet werden der Übergangswiderstand und seine Stabilität. Die Kontaktflächen liegen außerhalb der gedehnten Zone, und die Anschlussdrähte werden mechanisch entlastet. 
-Der Übergangswiderstand darf höchstens \SI{5}{\percent} des Grundwiderstands betragen (AL~5.1). \offen{Gewähltes Kontaktierungsverfahren nach dem Vorversuch eintragen}
-
-\subsubsection{Messkette, Messplatz und Software}
-
-Die Brückenspannung wird mit dem vorhandenen DMS-Brückenmessverstärker GSV-3USB (Eingangsempfindlichkeit \SI{2}{\milli\volt\per\volt}, USB-Anbindung) verstärkt und am PC aufgezeichnet. 
-Die Brücke wird mit Präzisionswiderständen und Trimmer passend zum gemessenen Grundwiderstand des jeweiligen Sensors abgeglichen, sodass die Brückenspannung im unbelasteten Zustand nahe null liegt und im Einsatz keine Nullpunktkalibrierung nötig sein soll (AL~1.4). 
-\offen{Prüfen, ob dieser Ansatz die Anforderung ohne Nullpunktkalibrierung erfüllt (Drift)}
-
-Als Referenz für die aufgebrachte Kraft dient eine Wägezelle (\SI{10}{\kilo\gram}) mit HX711; für die Temperaturerfassung sind DS18B20-Sensoren beschafft. 
-Der vorhandene, nicht funktionstüchtige Kraft-Weg-Messplatz (Schrittmotor mit Spindel) wird instand gesetzt und mit angepassten Probenhalterungen für den Verformungskörper ausgestattet. 
-Ein Mikrocontroller (STM32) übernimmt Motorsteuerung und Messdatenerfassung; für die Digitalisierung stehen 16-Bit-Wandler vom Typ ADS1115 zur Verfügung.
-
-Die Software besteht aus der Firmware des Mikrocontrollers und einem PC-Programm (Python oder MATLAB). Es zeigt die Kennlinie in Echtzeit am Bildschirm an (AL~6.3), 
-filtert die Messdaten, berechnet die Kraft mit der Kalibrierfunktion und exportiert die Daten im CSV-Format. Der Quellcode wird kommentiert, versioniert und auf dem Projektlaufwerk abgelegt (AL~12.1).
+Sollte der zeitliche Rahmen des Projekts es zulassen, wird das Projektteam zusätzlich eine eigene Leiterplatte für die Messschaltung 
+entwerfen und fertigen. Diese soll die Brückenschaltung, Messverstärkung und Anzeige in einem kompakten Aufbau vereinen.
 
 \subsubsection{Verifikation}
 
-Die Verifikation erfolgt in zwei Stufen. Bei der Laborvorführung am 17.12.2026 werden die vom Lastenheft festgelegten Teilfunktionen gezeigt: \textbf{F1} Widerstand bei Belastung des Messsensors auswerten 
-und \textbf{F2} Linearität des Kraftsensors bestimmen. Danach folgen die Kalibrierung mit bekannten Gewichten sowie die Versuchsreihen nach einem Versuchsplan (DoE) mit dem GSV-3USB. 
-Tabelle~\ref{tab:nachweis} ordnet die wichtigsten Anforderungen den geplanten Nachweisen zu.
+Um die Funktion des Kraftsensors sicherzustellen, werden für ausgewählte Kernanforderungen entsprechende Messungen durchgeführt. 
 
 {\small\renewcommand{\arraystretch}{1.25}
 \begin{longtable}{|p{0.30\linewidth}|p{0.08\linewidth}|p{0.47\linewidth}|}
@@ -353,7 +283,8 @@ Genaue messtechnische Vermessung & 8.1, 8.2 & Zehn Versuchsreihen als CSV export
 \caption{Nachweis der Kernanforderungen}\label{tab:nachweis}\\
 \end{longtable}}
 
-\subsection{Terminplanung}\label{sec:terminplanung}
+\subsection{Projektplanung}
+\label{sec:projektplanung}
 
 Der Projektplan wurde mit ProjectLibre erstellt (Basisplan vom 17.11.2026). Das Projekt beginnt am 15.10.2026; gearbeitet wird montags bis freitags mit acht Stunden pro Tag, an Feiertagen nicht. 
 Als besondere freie Tage gelten laut Lastenheft die Weihnachtsfeier am 22.12.2026 und das Neujahrstreffen am 04.01.2027; im Plan ist zusätzlich eine Weihnachtspause vom 21.12.2026 bis 05.01.2027 angenommen 
