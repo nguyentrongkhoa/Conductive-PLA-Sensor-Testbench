@@ -34,7 +34,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
-% \fancyfoot[C]{\footnotesize Pflichtenheft Thema 15 $\cdot$ Entwurf 0.9 $\cdot$ Seite \thepage}
+\fancyfoot[C]{\thepage}
 
 \begin{document}
 
@@ -94,11 +94,13 @@ In Abstimmung mit dem Auftraggeber haben sich folgende Liefergegenstände ergebe
 \begin{longtable}{|p{0.046\linewidth}|p{0.445\linewidth}|p{0.404\linewidth}|}
 \hline
 \cellcolor{kopf}\textbf{Nr.} & \cellcolor{kopf}\textbf{Liefergegenstand} & \cellcolor{kopf}\textbf{Abnahmekriterium} \\ \hline\endhead
-L1 & Funktionsmuster & Erste Kraftmessungsvorführung am 17.12.2026 mit Kalibriergewichten, Kraft wird am PC angezeigt \\ \hline
+L1 & Funktionsmuster & Erste Kraftmessungsvorführung am 17.12.2026 mit Kalibriergewichten, Kraft wird am PC angezeigt; Erfolgsbewertung durch Prof. Pietsch \\ \hline
 L2 & DMS-Prüflinge aus leitendem PLA (mind. 5 baugleiche Stück) mit CAD-Daten & Widerstandsänderung unter Last messbar; Kennlinie aufgenommen \\ \hline
-L3 & Technische Zeichnung des Gesamtmessaufbaus & Fristgerechte Abgabe am 28.01.2027 \\ \hline
-L4 & Technischer Bericht& Fristgerechte Abgabe am 28.01.2027 \\ \hline
-L5 & Dokumentation & mit Kurzanleitung und Schaltplänen, Fristgerechte Abgabe am 28.01.2027 \\ \hline
+L3 & Mess- und Auswertesoftware & Echtzeitanzeige der Sensorkennlinie; Export der Messdaten z.\,B. im CSV-Format \\ \hline
+L4 & Pflichtenheft, Anforderungsliste, Projektplan & Abgabe am 10.12.2026; Erfolgsbewertung durch Projektbetreuer \\ \hline
+L5 & Technische Zeichnung des Gesamtmessaufbaus & Fristgerechte Abgabe am 28.01.2027 \\ \hline
+L6 & Technischer Bericht & Fristgerechte Abgabe am 28.01.2027 \\ \hline
+L7 & Dokumentation mit Kurzanleitung, Schaltplänen und Quellcode & Fristgerechte Abgabe am 28.01.2027; Studierende können eine Messung ohne Hilfe durchführen \\ \hline
 \caption{Lieferumfang}\\
 \end{longtable}}
 
@@ -123,7 +125,7 @@ ausgestattet (Bild~\ref{fig:filament}); von jedem Filament sind schätzungsweise
 \begin{minipage}[b]{0.56\linewidth}
   \centering
   \includegraphics[width=\linewidth]{bilder/Raise3D_Pro2.jpeg}
-  \captionof{figure}{FDM-Drucker Raise3D Pro2 im Labor B 001}\label{fig:drucker}
+  \captionof{figure}{FDM-Drucker}\label{fig:drucker}
 \end{minipage}
 \end{figure}
 
@@ -146,11 +148,9 @@ Elgeneidy et al. (2018) sowie die Masterarbeit von Jasper zur Verfügung gestell
 \end{minipage}
 \end{figure}
 
-\section{Anforderungsliste}
+\subsection{Anforderungsliste}
 
 Die im Lastenheft gestellten Anforderungen wurden verfeinert und in der untenstehenden Anforderungsliste zusammengefasst:  
-
-%START CLAUDE
 
 \newcommand{\anf}[8]{#1 & #2 & #3 & #4 & #5 & #6 & #7 & #8 \\ \hline}
 \newcommand{\anfkat}[2]{\multicolumn{8}{|l|}{\cellcolor{kopf!50}\textbf{#1\quad #2}} \\ \hline}
@@ -163,10 +163,6 @@ Die im Lastenheft gestellten Anforderungen wurden verfeinert und in der untenste
 \caption[]{Anforderungsliste (Fortsetzung)}\\
 \hline
 \cellcolor{kopf}\textbf{Nr.} & \cellcolor{kopf}\textbf{Anforderung} & \cellcolor{kopf}\textbf{Min} & \cellcolor{kopf}\textbf{Soll} & \cellcolor{kopf}\textbf{Max} & \cellcolor{kopf}\textbf{Einheit} & \cellcolor{kopf}\textbf{Art} & \cellcolor{kopf}\textbf{Quelle} \\ \hline\endhead
-\multicolumn{8}{l}{\parbox{\linewidth}{\scriptsize \textbf{Legende:} Art: F = Festforderung (muss erfüllt werden), Z = Zielforderung (soll möglichst gut erfüllt werden), W = Wunsch. Quelle: LH-1 bis LH-3 = Anforderungen des Lastenhefts (1: Hysterese und Drift, 2: messtechnische Vermessung, 3: ohne Nullpunktkalibrierung), Annahme = Annahme des Projektteams. Fortsetzung auf der nächsten Seite.}}\\
-\endfoot
-\multicolumn{8}{l}{\parbox{\linewidth}{\scriptsize \textbf{Legende:} Art: F = Festforderung (muss erfüllt werden), Z = Zielforderung (soll möglichst gut erfüllt werden), W = Wunsch. Quelle: LH-1 bis LH-3 = Anforderungen des Lastenhefts (1: Hysterese und Drift, 2: messtechnische Vermessung, 3: ohne Nullpunktkalibrierung), Annahme = Annahme des Projektteams.}}\\
-\endlastfoot
 \anfkat{1}{Funktion}
 \anf{1.1}{Der Sensor muss eine einwirkende Kraft in eine messbare Änderung des elektrischen Widerstands umsetzen.}{}{}{}{}{F}{Projektantrag}
 \anf{1.2}{Die Widerstandsänderung muss mit einer Messschaltung in eine Spannung umgewandelt werden.}{}{}{}{}{F}{Annahme}
@@ -231,34 +227,9 @@ M9 Technischer Bericht, Übergabe an Labor & 28.01.2027 & geplant \\ \hline
 \caption{Meilensteine (aus dem Projektantrag)}\\
 \end{longtable}}
 
-\textbf{Kosten:} Sachkosten geplant 187 € (inkl. 10 \% Reserve) bei einem Limit von 200 €. Beschaffungen werden vorab mit dem Betreuer abgestimmt (AL 10.2). \textbf{Berichtswesen:} wöchentlicher Stand im Übungstermin (donnerstags), Zwischenergebnisse in der Vorführung am 17.12.2026, Abschluss mit dem technischen Bericht.
+\section{Projektumsetzung}
 
-\section{Systemtechnische Lösungen}
-Ausgewählte Lösungen je Teilsystem. Begründung und Alternativen werden im technischen Bericht dokumentiert.
 
-{\footnotesize\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{|p{0.140\linewidth}|p{0.428\linewidth}|p{0.328\linewidth}|}
-\hline
-\cellcolor{kopf}\textbf{Teilsystem} & \cellcolor{kopf}\textbf{Lösung (WIE / WOMIT)} & \cellcolor{kopf}\textbf{Begründung} \\ \hline\endhead
-Sensorelement & Biegebalken 70 $\times$ 20 $\times$ 8 mm aus PLA mit aufgedrucktem Mäander-Messgitter aus leitendem PLA (Bahnhöhe 0,4 mm), Gitter nahe der Einspannung; Druck mit Materialwechsel & Größte Dehnung an der Einspannung; Überschlag bei 100 N: $\sigma$ $\approx$ 21 MPa (PLA ca. 50–60 MPa), $\varepsilon$ $\approx$ 0,6 \% \\ \hline
-Belastung & Gewindespindel mit Handrad auf Linearführung; Kraft über Druckstück auf den Lastpunkt & Günstig, feinfühlig, kein Motor nötig (Budget) \\ \hline
-Referenzkraft & Wägezelle (ca. 10 kg $\widehat{=}$ 100 N) in Reihe zur Krafteinleitung & Rückführbare Kraft für die Kalibrierung \\ \hline
-Weg & Linearer Wegsensor (z. B. Linearpotentiometer) am Lastpunkt & Einfach auswertbar, analog \\ \hline
-Messschaltung & Wheatstone-Viertelbrücke mit DMS, Instrumentenverstärker, A/D-Wandler (12–16 bit) & Kleine $\Delta$R in messbare Spannung wandeln \\ \hline
-Firmware & STM32: Abtastung aller Kanäle, Mittelwertfilter, Ausgabe als CSV-Zeilen über USB & Einfache, robuste Schnittstelle zum PC \\ \hline
-PC-Software & Python (pyserial, Plot in Echtzeit), Kalibrierung per Ausgleichsgerade, CSV-Export & Team-Kompetenz, kostenlos \\ \hline
-\caption{Systemtechnische Lösungen}\\
-\end{longtable}}
-
-\textbf{EVA-Darstellung (Eingabe – Verarbeitung – Ausgabe):}
-
-{\small\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{|p{0.298\linewidth}|p{0.298\linewidth}|p{0.298\linewidth}|}
-\hline
-\cellcolor{kopf}\textbf{Eingabe} & \cellcolor{kopf}\textbf{Verarbeitung} & \cellcolor{kopf}\textbf{Ausgabe} \\ \hline\endhead
-U\_Brücke, U\_F, U\_s (analog); Befehle vom PC (Start, Stopp, Tara) & A/D-Wandlung, Filter, Umrechnung mit Kalibrierfaktoren, Berechnung $\Delta$R/R$_0$, Linearität, Hysterese & Kennlinien F(s) und $\Delta$R/R$_0$(F) auf dem Bildschirm; CSV-Datei; Prüfprotokoll \\ \hline
-\caption{EVA-Formular}\\
-\end{longtable}}
 
 \subsection*{Erklärung zur Verwendung von KI}
 Für die Erstellung dieses Entwurfs wurden KI-Werkzeuge eingesetzt. Die Verantwortung für die finalen Inhalte liegt vollständig bei den Autoren.

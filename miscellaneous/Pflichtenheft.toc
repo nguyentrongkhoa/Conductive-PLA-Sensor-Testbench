@@ -3,5 +3,5 @@
 \contentsline {section}{\numberline {2}Projektbeschreibung}{2}{section.2}%
 \contentsline {subsection}{\numberline {2.1}Lieferumfang}{2}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Ausgangslage}{2}{subsection.2.2}%
-\contentsline {section}{\numberline {3}Anforderungsliste}{4}{section.3}%
-\contentsline {section}{\numberline {4}Systemtechnische Lösungen}{6}{section.4}%
+\contentsline {subsection}{\numberline {2.3}Anforderungsliste}{3}{subsection.2.3}%
+\contentsline {section}{\numberline {3}Projektumsetzung}{6}{section.3}%
