@@ -1,0 +1,209 @@
+% Pflichtenheft Thema 15 – Entwurf 0.9 (LaTeX-Fassung)
+% Kompilieren mit pdflatex (z. B. Overleaf). Bild schnittstellen.png muss im selben Ordner liegen.
+% Gelb markierte Stellen (\offen{...}) sind noch zu klären.
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,left=2.2cm,right=2.2cm,top=2cm,bottom=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{longtable,array}
+\usepackage{caption}
+\usepackage{soul}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{blau}{RGB}{31,78,121}
+\definecolor{kopf}{RGB}{220,230,241}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\captionsetup{font={small,it},labelfont=it}
+\captionsetup[figure]{name=Bild}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\sethlcolor{yellow}
+\newcommand{\offen}[1]{\textit{\hl{[#1]}}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+% \fancyfoot[C]{\footnotesize Pflichtenheft Thema 15 $\cdot$ Entwurf 0.9 $\cdot$ Seite \thepage}
+
+\begin{document}
+
+% ---------------- Deckblatt ----------------
+\begin{titlepage}
+\centering
+{\small Berliner Hochschule für Technik $\cdot$ FB VII $\cdot$ Master Mechatronik\\
+Modul M08 Forschungs- oder Entwicklungsprojekt $\cdot$ WS 2026/27\par}
+\vspace{2.5cm}
+{\fontsize{30}{36}\selectfont\bfseries Pflichtenheft\par}
+\vspace{0.6cm}
+{\Large Kraftsensor aus leitendem PLA\par}
+\vspace{2cm}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|p{0.28\linewidth}|p{0.62\linewidth}|}
+\hline
+\rowcolor{kopf}\textbf{Angabe} & \textbf{Inhalt}\\ \hline
+Auftraggeber & Berliner Hochschule für Technik, FB VII; Betreuer: Prof.\ Dr.-Ing.\ Karsten Pietsch\\ \hline
+Auftragnehmer & Khoa Nguyen, Joffre Nunez Rodriguez\\ \hline
+Grundlage & Lastenheft des Auftraggebers, Projektantrag vom 29.10.2026, Anforderungsliste vom 02.11.2026\\ \hline
+Dokumentstatus & Abgabe Version 1.0 am 10.12.2026\\ \hline
+\end{tabular}
+
+\vspace{1.2cm}
+{\bfseries Änderungsverlauf\par}
+\vspace{4pt}
+\begin{tabular}{|p{0.1\linewidth}|p{0.14\linewidth}|p{0.47\linewidth}|p{0.17\linewidth}|}
+\hline
+\rowcolor{kopf}\textbf{Version} & \textbf{Datum} & \textbf{Änderung} & \textbf{Bearbeiter}\\ \hline
+1.0 & 10.12.2026 & Finale Abgabe & Nguyen, Nunez\\ \hline
+\end{tabular}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\section{Einleitung}
+
+Dieses Pflichtenheft beschreibt, \textbf{wie} und \textbf{womit} das Projektteam die Anforderungen des Auftraggebers 
+im Rahmen des Projekts "Kraftsensor aus leitendem PLA" umsetzt. Es orientiert sich an der DIN 69901-5 und 
+dient als Grundlage für die Realisierung, für die Vorführung des Funktionsmusters am 17.12.2026 sowie 
+für die Endabnahme mit dem technischen Bericht am 28.01.2027.
+
+\section{Projektbeschreibung}
+
+Es handelt sich bei diesem Projekt um die Realisierung und Vermessung eines Kraftsensors aus additiv
+gefertigtem leitendem PLA. Der Kraftsensor soll in der Lage sein, Kräfte bis 100 N mit einer Auflösung von maximal 5 N zu erfassen.
+Dabei muss der Sensors hinsichtlich Zuverlässigkeit und Reproduzierbarkeit durch Messungen von Linearitäts- und Hysteresenfehler
+charakterisiert werden. Das aus diesem Projekt resultierende Endprodukt soll schließlich als Demonstrator in der Lehre
+eingesetzt werden.  
+
+\subsection{Lieferumfang}
+
+In Abstimmung mit dem Auftraggeber haben sich folgende Liefergegenstände ergeben:
+
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|p{0.046\linewidth}|p{0.445\linewidth}|p{0.404\linewidth}|}
+\hline
+\cellcolor{kopf}\textbf{Nr.} & \cellcolor{kopf}\textbf{Liefergegenstand} & \cellcolor{kopf}\textbf{Abnahmekriterium} \\ \hline\endhead
+L1 & Funktionsmuster & Erste Kraftmessungsvorführung am 17.12.2026 mit Kalibriergewichten, Kraft wird am PC angezeigt \\ \hline
+L2 & DMS-Prüflinge aus leitendem PLA (mind. 5 baugleiche Stück) mit CAD-Daten & Widerstandsänderung unter Last messbar; Kennlinie aufgenommen \\ \hline
+L3 & Technische Zeichnung des Gesamtmessaufbaus & Fristgerechte Abgabe am 28.01.2027 \\ \hline
+L4 & Technischer Bericht& Fristgerechte Abgabe am 28.01.2027 \\ \hline
+L5 & Dokumentation & mit Kurzanleitung und Schaltplänen, Fristgerechte Abgabe am 28.01.2027 \\ \hline
+\caption{Lieferumfang}\\
+\end{longtable}}
+
+\subsection{Ausgangslage}
+
+Auf Basis der im Lieferumfang festgelegten Liefergegenstände stellt sich die Frage, auf welche vorhandenen Ressourcen 
+das Projektteam zurückgreifen kann. Im Labor B 001 ist hierfür bereits eine Grundausstattung vorhanden, die im Folgenden 
+beschrieben wird.
+
+Zur Vermessung steht im Labor B 001 ein Kraft-Weg-Messplatz zur Verfügung (Bild~\ref{fig:messplatz}), der jedoch 
+\textbf{nicht mehr funktionstüchtig} ist. Für die Fertigung der Prüflinge ist ein Raise3D Pro2 FDM-Drucker mit Dual-Extruder 
+(Bild~\ref{fig:drucker}) im selben Labor verfügbar. Dieser ist bereits mit PLA sowie mit leitfähigem PLA der Marke Protopasta 
+ausgestattet (Bild~\ref{fig:filament}); von jedem Filament sind schätzungsweise 700~g übrig (Stand 18.11.2026).
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.38\linewidth}
+  \centering
+  \includegraphics[width=\linewidth,angle=-90]{bilder/Messplatz.jpeg}
+  \captionof{figure}{Vorhandener, nicht funktionstüchtiger Kraft-Weg-Messplatz}\label{fig:messplatz}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.56\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{bilder/Raise3D_Pro2.jpeg}
+  \captionof{figure}{FDM-Drucker Raise3D Pro2 im Labor B 001}\label{fig:drucker}
+\end{minipage}
+\end{figure}
+
+Darüber hinaus liegen bereits 3D-gedruckte Prototypen für den Kraftsensor vor. Mangels Dokumentation und Messungen können 
+diese jedoch nicht weiterverwertet werden. Zur Auswertung der Widerstandsänderung ist ein DMS-Brückenmessverstärker vom 
+Typ GSV-3USB vorhanden (Bild~\ref{fig:gsv}). Als fachliche Grundlage wurden von Prof. Dr. Pietsch das Paper von 
+Elgeneidy et al. (2018) sowie die Masterarbeit von Jasper zur Verfügung gestellt.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.56\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{bilder/Filament_Protopasta.jpeg}
+  \captionof{figure}{Filamentspulen im Drucker: leitfähiges PLA (Protopasta, links) und PLA (rechts)}\label{fig:filament}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.38\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{bilder/GSV-3USB.jpeg}
+  \captionof{figure}{DMS-Brückenmessverstärker GSV-3USB}\label{fig:gsv}
+\end{minipage}
+\end{figure}
+
+\section{Anforderungsliste}
+
+Die im Lastenheft gestellten Anforderungen wurden verfeinert und in der untenstehenden Anforderungsliste zusammengefasst:  
+
+%START CLAUDE
+
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|p{0.475\linewidth}|p{0.151\linewidth}|p{0.269\linewidth}|}
+\hline
+\cellcolor{kopf}\textbf{Meilenstein} & \cellcolor{kopf}\textbf{Termin} & \cellcolor{kopf}\textbf{Status} \\ \hline\endhead
+M1 Projektantrag eingereicht & 29.10.2026 & erledigt \\ \hline
+M2 Stückliste fertig, Bauteile bestellt & 05.11.2026 & \offen{offen: Status eintragen} \\ \hline
+M3 Konzept präsentiert & 12.11.2026 & erledigt \\ \hline
+M4 Erster Sensor gedruckt und kontaktiert & 26.11.2026 & \offen{offen: Status eintragen} \\ \hline
+M5 Messkette läuft, erste Kennlinie & 03.12.2026 & \offen{offen: Status eintragen} \\ \hline
+M6 Pflichtenheft, Projektplan, AL abgegeben & 10.12.2026 & in Arbeit \\ \hline
+M7 Funktionsmuster vorgeführt & 17.12.2026 & geplant \\ \hline
+M8 Kalibrierung abgeschlossen & 14.01.2027 & geplant \\ \hline
+M9 Technischer Bericht, Übergabe an Labor & 28.01.2027 & geplant \\ \hline
+\caption{Meilensteine (aus dem Projektantrag)}\\
+\end{longtable}}
+
+\textbf{Kosten:} Sachkosten geplant 187 € (inkl. 10 \% Reserve) bei einem Limit von 200 €. Beschaffungen werden vorab mit dem Betreuer abgestimmt (AL 17.2). \textbf{Berichtswesen:} wöchentlicher Stand im Übungstermin (donnerstags), Zwischenergebnisse in der Vorführung am 17.12.2026, Abschluss mit dem technischen Bericht.
+
+\section{Systemtechnische Lösungen}
+Ausgewählte Lösungen je Teilsystem. Begründung und Alternativen werden im technischen Bericht dokumentiert.
+
+{\footnotesize\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|p{0.140\linewidth}|p{0.428\linewidth}|p{0.328\linewidth}|}
+\hline
+\cellcolor{kopf}\textbf{Teilsystem} & \cellcolor{kopf}\textbf{Lösung (WIE / WOMIT)} & \cellcolor{kopf}\textbf{Begründung} \\ \hline\endhead
+Sensorelement & Biegebalken 70 $\times$ 20 $\times$ 8 mm aus PLA mit aufgedrucktem Mäander-Messgitter aus leitendem PLA (Bahnhöhe 0,4 mm), Gitter nahe der Einspannung; Druck mit Materialwechsel & Größte Dehnung an der Einspannung; Überschlag bei 100 N: $\sigma$ $\approx$ 21 MPa (PLA ca. 50–60 MPa), $\varepsilon$ $\approx$ 0,6 \% \\ \hline
+Belastung & Gewindespindel mit Handrad auf Linearführung; Kraft über Druckstück auf den Lastpunkt & Günstig, feinfühlig, kein Motor nötig (Budget) \\ \hline
+Referenzkraft & Wägezelle (ca. 10 kg $\widehat{=}$ 100 N) in Reihe zur Krafteinleitung & Rückführbare Kraft für die Kalibrierung \\ \hline
+Weg & Linearer Wegsensor (z. B. Linearpotentiometer) am Lastpunkt & Einfach auswertbar, analog \\ \hline
+Messschaltung & Wheatstone-Viertelbrücke mit DMS, Instrumentenverstärker, A/D-Wandler (12–16 bit) & Kleine $\Delta$R in messbare Spannung wandeln \\ \hline
+Firmware & STM32: Abtastung aller Kanäle, Mittelwertfilter, Ausgabe als CSV-Zeilen über USB & Einfache, robuste Schnittstelle zum PC \\ \hline
+PC-Software & Python (pyserial, Plot in Echtzeit), Kalibrierung per Ausgleichsgerade, CSV-Export & Team-Kompetenz, kostenlos \\ \hline
+\caption{Systemtechnische Lösungen}\\
+\end{longtable}}
+
+\textbf{EVA-Darstellung (Eingabe – Verarbeitung – Ausgabe):}
+
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|p{0.298\linewidth}|p{0.298\linewidth}|p{0.298\linewidth}|}
+\hline
+\cellcolor{kopf}\textbf{Eingabe} & \cellcolor{kopf}\textbf{Verarbeitung} & \cellcolor{kopf}\textbf{Ausgabe} \\ \hline\endhead
+U\_Brücke, U\_F, U\_s (analog); Befehle vom PC (Start, Stopp, Tara) & A/D-Wandlung, Filter, Umrechnung mit Kalibrierfaktoren, Berechnung $\Delta$R/R$_0$, Linearität, Hysterese & Kennlinien F(s) und $\Delta$R/R$_0$(F) auf dem Bildschirm; CSV-Datei; Prüfprotokoll \\ \hline
+\caption{EVA-Formular}\\
+\end{longtable}}
+
+\subsection*{Erklärung zur Verwendung von KI}
+Für die Erstellung dieses Entwurfs wurden KI-Werkzeuge eingesetzt. Die Verantwortung für die finalen Inhalte liegt vollständig bei den Autoren.
+
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|p{0.181\linewidth}|p{0.122\linewidth}|p{0.240\linewidth}|p{0.328\linewidth}|}
+\hline
+\cellcolor{kopf}\textbf{Tool / Modell} & \cellcolor{kopf}\textbf{Datum} & \cellcolor{kopf}\textbf{Einsatzzweck} & \cellcolor{kopf}\textbf{Prompt (wesentlicher Teil)} \\ \hline\endhead
+\offen{eintragen} & 02.12.2026 & \offen{eintragen} & \offen{eintragen} \\ \hline
+\end{longtable}}
+
+
+\end{document}

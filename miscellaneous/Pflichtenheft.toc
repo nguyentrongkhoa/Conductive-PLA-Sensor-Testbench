@@ -2,14 +2,6 @@
 \contentsline {section}{\numberline {1}Einleitung}{2}{section.1}%
 \contentsline {section}{\numberline {2}Projektbeschreibung}{2}{section.2}%
 \contentsline {subsection}{\numberline {2.1}Lieferumfang}{2}{subsection.2.1}%
-\contentsline {section}{\numberline {3}Ausgangssituation}{2}{section.3}%
-\contentsline {section}{\numberline {4}Aufgabenstellung}{3}{section.4}%
-\contentsline {section}{\numberline {5}Schnittstellen}{3}{section.5}%
-\contentsline {section}{\numberline {6}Anforderungen an die Systemtechnik}{4}{section.6}%
-\contentsline {section}{\numberline {7}Anforderungen für Inbetriebnahme und Einsatz}{4}{section.7}%
-\contentsline {section}{\numberline {8}Anforderungen an die Qualität}{5}{section.8}%
-\contentsline {section}{\numberline {9}Anforderungen an die Projektabwicklung}{5}{section.9}%
-\contentsline {section}{\numberline {10}Systemtechnische Lösungen}{6}{section.10}%
-\contentsline {section}{\numberline {11}Systemtechnik (Ausprägung)}{6}{section.11}%
-\contentsline {section}{\numberline {12}Offene Punkte}{7}{section.12}%
-\contentsline {section}{Anhang}{7}{table.12}%
+\contentsline {subsection}{\numberline {2.2}Ausgangslage}{2}{subsection.2.2}%
+\contentsline {section}{\numberline {3}Anforderungsliste}{4}{section.3}%
+\contentsline {section}{\numberline {4}Systemtechnische Lösungen}{6}{section.4}%

@@ -12,6 +12,8 @@
 \usepackage{graphicx}
 \usepackage[table]{xcolor}
 \usepackage{longtable,array}
+\usepackage{siunitx}
+\sisetup{locale=DE}
 \usepackage{caption}
 \usepackage{soul}
 \usepackage{fancyhdr}
@@ -100,123 +102,131 @@ L5 & Dokumentation & mit Kurzanleitung und Schaltplänen, Fristgerechte Abgabe a
 \caption{Lieferumfang}\\
 \end{longtable}}
 
-\section{Ausgangssituation}
-\begin{itemize}
-  \item Im Labor B 001 ist ein Kraft-Weg-Messplatz vorhanden, der \textbf{nicht mehr funktionstüchtig} ist.  
-  \item Raise2Pro FDM-Drucker mit Dual-Extruder ist im Labor B 001 verfügbar und bereits mit PLA sowie leitfähigem PLA 
-        (von der Marke Protopasta) ausgestattet. Von jedem Filament sind schätzungsweise 700 g übrig (Stand 18.11.2026).
-  \item Es liegen bereits 3D-gedruckte Prototypen für den Kraftsensor vor, die jedoch mangels Dokumentation und Messungen nicht
-        weiterverwertet werden können.
-  \item Ein DMS-Brückenmessverstärker vom Typ GSV-3USB ist ebenfalls vorhanden. 
-  \item Als Literatur wurden vom Prof. Dr. Pietsch das Paper von Elgeneidy et al. (2018) sowie die Masterarbeit von Jasper 
-        zur Verfügung gestellt.
-\end{itemize}
-\section{Aufgabenstellung}
-Nach Projektende steht im Labor ein funktionsfähiger Messplatz, an dem Studierende ohne Hilfe eine Messung durchführen können:
+\subsection{Ausgangslage}
 
-{\small\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{|p{0.151\linewidth}|p{0.769\linewidth}|}
+Auf Basis der im Lieferumfang festgelegten Liefergegenstände stellt sich die Frage, auf welche vorhandenen Ressourcen 
+das Projektteam zurückgreifen kann. Im Labor B 001 ist hierfür bereits eine Grundausstattung vorhanden, die im Folgenden 
+beschrieben wird.
+
+Zur Vermessung steht im Labor B 001 ein Kraft-Weg-Messplatz zur Verfügung (Bild~\ref{fig:messplatz}), der jedoch 
+\textbf{nicht mehr funktionstüchtig} ist. Für die Fertigung der Prüflinge ist ein Raise3D Pro2 FDM-Drucker mit Dual-Extruder 
+(Bild~\ref{fig:drucker}) im selben Labor verfügbar. Dieser ist bereits mit PLA sowie mit leitfähigem PLA der Marke Protopasta 
+ausgestattet (Bild~\ref{fig:filament}); von jedem Filament sind schätzungsweise 700~g übrig (Stand 18.11.2026).
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.38\linewidth}
+  \centering
+  \includegraphics[width=\linewidth,angle=-90]{bilder/Messplatz.jpeg}
+  \captionof{figure}{Vorhandener, nicht funktionstüchtiger Kraft-Weg-Messplatz}\label{fig:messplatz}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.56\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{bilder/Raise3D_Pro2.jpeg}
+  \captionof{figure}{FDM-Drucker Raise3D Pro2 im Labor B 001}\label{fig:drucker}
+\end{minipage}
+\end{figure}
+
+Darüber hinaus liegen bereits 3D-gedruckte Prototypen für den Kraftsensor vor. Mangels Dokumentation und Messungen können 
+diese jedoch nicht weiterverwertet werden. Zur Auswertung der Widerstandsänderung ist ein DMS-Brückenmessverstärker vom 
+Typ GSV-3USB vorhanden (Bild~\ref{fig:gsv}). Als fachliche Grundlage wurden von Prof. Dr. Pietsch das Paper von 
+Elgeneidy et al. (2018) sowie die Masterarbeit von Jasper zur Verfügung gestellt.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.56\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{bilder/Filament_Protopasta.jpeg}
+  \captionof{figure}{Filamentspulen im Drucker: leitfähiges PLA (Protopasta, links) und PLA (rechts)}\label{fig:filament}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.38\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{bilder/GSV-3USB.jpeg}
+  \captionof{figure}{DMS-Brückenmessverstärker GSV-3USB}\label{fig:gsv}
+\end{minipage}
+\end{figure}
+
+\section{Anforderungsliste}
+
+Die im Lastenheft gestellten Anforderungen wurden verfeinert und in der untenstehenden Anforderungsliste zusammengefasst:  
+
+%START CLAUDE
+
+\newcommand{\anf}[8]{#1 & #2 & #3 & #4 & #5 & #6 & #7 & #8 \\ \hline}
+\newcommand{\anfkat}[2]{\multicolumn{8}{|l|}{\cellcolor{kopf!50}\textbf{#1\quad #2}} \\ \hline}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|p{0.05\linewidth}|p{0.37\linewidth}|>{\raggedleft\arraybackslash}p{0.05\linewidth}|>{\raggedleft\arraybackslash}p{0.05\linewidth}|>{\raggedleft\arraybackslash}p{0.05\linewidth}|p{0.09\linewidth}|c|p{0.12\linewidth}|}
+\caption{Anforderungsliste}\\
 \hline
-\cellcolor{kopf}\textbf{Schritt} & \cellcolor{kopf}\textbf{Soll-Zustand} \\ \hline\endhead
-1  Einlegen & Der DMS-Prüfling wird über Anschlag und Schrauben reproduzierbar eingespannt. \\ \hline
-2  Belasten & Über eine Spindel mit Handrad wird die Kraft stufenlos von 0 bis 100 N aufgebracht. \\ \hline
-3  Messen & Gleichzeitig werden Kraft F (Referenz), Weg s (Durchbiegung) und Widerstandsänderung $\Delta$R des DMS erfasst. \\ \hline
-4  Auswerten & Die PC-Software zeigt F(s) und $\Delta$R/R$_0$(F) in Echtzeit und berechnet Linearitätsfehler und Hysterese. \\ \hline
-5  Speichern & Die Messdaten werden als CSV mit Datum und Parametern gespeichert (Prüfprotokoll). \\ \hline
-\caption{Soll-Ablauf einer Messung}\\
-\end{longtable}}
-
-\section{Schnittstellen}
-\begin{center}\includegraphics[width=\linewidth]{schnittstellen.png}\end{center}
-\captionof{figure}{Systemübersicht und Schnittstellen des Kraft-Weg-Messplatzes}
-{\footnotesize\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{|p{0.034\linewidth}|p{0.187\linewidth}|p{0.151\linewidth}|p{0.328\linewidth}|p{0.145\linewidth}|}
+\cellcolor{kopf}\textbf{Nr.} & \cellcolor{kopf}\textbf{Anforderung} & \cellcolor{kopf}\textbf{Min} & \cellcolor{kopf}\textbf{Soll} & \cellcolor{kopf}\textbf{Max} & \cellcolor{kopf}\textbf{Einheit} & \cellcolor{kopf}\textbf{Art} & \cellcolor{kopf}\textbf{Quelle} \\ \hline\endfirsthead
+\caption[]{Anforderungsliste (Fortsetzung)}\\
 \hline
-\cellcolor{kopf}\textbf{Nr.} & \cellcolor{kopf}\textbf{Schnittstelle} & \cellcolor{kopf}\textbf{Art} & \cellcolor{kopf}\textbf{Fluss (Material/Daten)} & \cellcolor{kopf}\textbf{Zuständig} \\ \hline\endhead
-S1 & Bediener $\leftrightarrow$ Belastungseinheit & mechanisch (MMS) & Handkraft am Handrad, Hub ca. 0–10 mm & Nunez \\ \hline
-S2 & Belastungseinheit $\leftrightarrow$ Prüfling & mechanisch & Kraft 0–100 N am Lastpunkt (M4-Bohrung, Hebelarm 45 mm) & Nunez \\ \hline
-S3 & Prüfling $\leftrightarrow$ Rahmen & mechanisch & Einspannung 2$\times$ M4 + Anschlag & Nunez \\ \hline
-S4 & Prüfling $\leftrightarrow$ Brücke & elektrisch & 2 Kontaktflächen, Grundwiderstand R$_0$ $\approx$ 20–60 k$\Omega$ & Nguyen / Nunez \\ \hline
-S5 & Sensoren $\leftrightarrow$ STM32 & elektrisch/analog & 3 Kanäle: U\_Brücke, U\_F, U\_s & Nguyen \\ \hline
-S6 & STM32 $\leftrightarrow$ PC & Daten (USB, virtueller COM-Port) & Text/CSV-Zeilen \glqq{}t;F;s;U\_Br\grqq{}, mind. 50 Werte/s; 5 V Versorgung & Nguyen / Nunez \\ \hline
-S7 & PC-Software $\leftrightarrow$ Bediener & Software (MMS) & GUI: Start/Stopp, Tara, Kalibrierung, Export & Nunez \\ \hline
-\caption{Schnittstellen}\\
-\end{longtable}}
-
-\section{Anforderungen an die Systemtechnik}
-Die vollständigen Anforderungen stehen in der Anforderungsliste (AL). Die wichtigsten, prüfbaren Werte sind hier zusammengefasst. F = Festforderung, Z = Zielforderung, W = Wunsch.
-
-{\footnotesize\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{|p{0.057\linewidth}|p{0.304\linewidth}|p{0.228\linewidth}|p{0.034\linewidth}|p{0.222\linewidth}|}
-\hline
-\cellcolor{kopf}\textbf{AL-Nr.} & \cellcolor{kopf}\textbf{Anforderung} & \cellcolor{kopf}\textbf{Wert} & \cellcolor{kopf}\textbf{Art} & \cellcolor{kopf}\textbf{Nachweis} \\ \hline\endhead
-4.1 & Messbereich Kraft & 0–100 N & F & Laststufen bis 100 N \\ \hline
-– & Auflösung Kraft (aus Projektziel) & $\le$ 2 N & F & Rauschen bei konstanter Last \\ \hline
-neu & Messbereich Weg (Durchbiegung) & 0–5 mm, Auflösung $\le$ 0,02 mm & F & Vergleich mit Messuhr \\ \hline
-4.3 & Linearitätsfehler des DMS & Soll 3 \%, max. 5 \% FS & Z & Kennlinie, Ausgleichsgerade \\ \hline
-4.4 & Hysterese des DMS & Soll 5 \%, max. 10 \% FS & Z & Be- und Entlastungskurve \\ \hline
-4.2 & Bleibende Verformung nach Entlastung & $\le$ 1 \% des max. Weges & F & Nullpunkt vor/nach Messung \\ \hline
-4.6 & Seitliche Verschiebung der Krafteinleitung & $\le$ 2 mm & F & Sichtprüfung/Messschieber \\ \hline
-7.2 & Auflösung A/D-Wandler & 12–16 bit & F & Datenblatt, Test \\ \hline
-7.3 & Ansprechzeit t90 & $\le$ 500 ms & F & Lastsprung \\ \hline
-5.1 & Versorgung & USB 5 V oder Labornetzteil & F & Inbetriebnahme \\ \hline
-5.3 & Stabilität der Brückenspeisung & $\le$ 1 \% (Spitze-Spitze) & F & Oszilloskop \\ \hline
-10.1 & Fertigung DMS & FDM, Protopasta leit. PLA 1,75 mm & F & Druckprotokoll \\ \hline
-10.3 & Anzahl baugleicher Prüflinge & $\ge$ 5 & F & Zählung \\ \hline
-11.1 & Laststufen je Kennlinie & $\ge$ 5 & F & Messdatei \\ \hline
-13.1 & Lagertemperatur & 0–40 \textdegree{}C & F & – \\ \hline
-17.1 & Sachkosten & $\le$ 200 € & F & Kostenaufstellung \\ \hline
-\caption{Wichtige systemtechnische Anforderungen}\\
-\end{longtable}}
-
-\textbf{Umgebungsbedingungen:} Betrieb im Labor bei 20–25 \textdegree{}C, trocken, Tischaufbau. Die Anforderungen berücksichtigen die Laborordnung der BHT. \offen{offen: Belastungsart Biegung/Zug/Druck mit Prof. Pietsch klären; AL 1.6 nennt Druck, der CAD-Entwurf nutzt Biegung.}
-
-\section{Anforderungen für Inbetriebnahme und Einsatz}
-{\footnotesize\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{|p{0.163\linewidth}|p{0.328\linewidth}|p{0.128\linewidth}|p{0.251\linewidth}|}
-\hline
-\cellcolor{kopf}\textbf{Phase} & \cellcolor{kopf}\textbf{Inhalt} & \cellcolor{kopf}\textbf{Termin} & \cellcolor{kopf}\textbf{Kriterium} \\ \hline\endhead
-I1 Teiltest Mechanik & Rahmen, Einspannung, Spindel montiert; Leichtgängigkeit & bis 10.12.2026 & Last 100 N ohne sichtbare Verformung des Rahmens \\ \hline
-I2 Teiltest Elektronik & Brücke, Verstärker, STM32 auf Steckbrett & bis 10.12.2026 & Stabiler Nullpunkt, Signal bei Druck mit dem Finger \\ \hline
-I3 Integration & Mechanik + Elektronik + Software & bis 17.12.2026 & Erste Kraft-Weg-Kennlinie (Vorführung) \\ \hline
-I4 Kalibrierung & Referenzgewichte (z. B. 0,5/1/2/5 kg) an Wägezelle und Wegsensor & bis 14.01.2027 & Abweichung Referenz $\le$ 2 N bzw. $\le$ 0,02 mm \\ \hline
-I5 Endabnahme & Messreihe mit 5 Prüflingen, Bericht, Kurzanleitung & 28.01.2027 & Studierende messen ohne Hilfe \\ \hline
-\caption{Inbetriebnahmephasen (nacheinander; I1 und I2 parallel)}\\
-\end{longtable}}
-
-\textbf{Betriebsmittel:} Laborplatz B402L, PC mit Python 3, FDM-Drucker, Multimeter, Referenzgewichte und Messuhr aus dem Labor. \textbf{Personal:} beide Teammitglieder donnerstags 12:15–14:30 Uhr.
-
-\textbf{Einsatz:} Eine Kurzanleitung (max. 3 Seiten, AL 9.1) beschreibt Aufbau, Kalibrierung und Messung. Eine Messung soll mit höchstens 10 Bedienschritten gestartet werden können (AL 9.2).
-
-\section{Anforderungen an die Qualität}
-\begin{itemize}
-  \item Jede Messung wird in einem \textbf{Prüfprotokoll} festgehalten: Datum, Prüfling-Nr., Druckparameter (Temperatur, Geschwindigkeit, Infill), R$_0$, Laststufen, Ergebnis (AL 10.2, 11.2).
-  \item Kennwerte je Prüfling: Grundwiderstand R$_0$, Empfindlichkeit ($\Delta$R/R$_0$ pro N), Linearitätsfehler, Hysterese, Nullpunktdrift nach 5 min Last.
-  \item Streuung: Kennwerte der 5 baugleichen Prüflinge werden mit Mittelwert und Standardabweichung angegeben.
-  \item CAD-Daten und Quellcode werden in einer Versionsverwaltung (Git) gesichert (AL 19.1).
-\end{itemize}
-\textbf{Maßnahmen bei Qualitätsabweichungen:}
-
-{\small\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{|p{0.357\linewidth}|p{0.563\linewidth}|}
-\hline
-\cellcolor{kopf}\textbf{Abweichung} & \cellcolor{kopf}\textbf{Maßnahme} \\ \hline\endhead
-Kontaktwiderstand > 5 \% von R$_0$ (AL 6.2) & Andere Kontaktierung testen (Schraubklemme, Leitsilber, Crimp) \\ \hline
-Signal zu klein / zu verrauscht & Verstärkung erhöhen, Mittelwertfilter in Firmware, Variante mit mehr Bahnen (V2) \\ \hline
-Linearität oder Hysterese außerhalb Max-Wert & Ergebnis dokumentieren; Druckparameter oder Geometrie ändern (Forschungsergebnis) \\ \hline
-\caption{Maßnahmen bei Abweichungen}\\
-\end{longtable}}
-
-\section{Anforderungen an die Projektabwicklung}
-{\small\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{|p{0.222\linewidth}|p{0.228\linewidth}|p{0.445\linewidth}|}
-\hline
-\cellcolor{kopf}\textbf{Rolle} & \cellcolor{kopf}\textbf{Person} & \cellcolor{kopf}\textbf{Verantwortung} \\ \hline\endhead
-Auftraggeber / Betreuer & Prof. Dr.-Ing. K. Pietsch & Abnahme, Freigabe von Beschaffungen \\ \hline
-Elektronik und Firmware & Khoa Nguyen & Messschaltung, Wheatstone-Brücke, STM32-Firmware, Schaltplan \\ \hline
-Mechanik und Software & Joffre Nunez Rodriguez & Konstruktion (Creo), 3D-Druck, FEM, PC-Auswertesoftware \\ \hline
-Gemeinsam & beide & Integration, Kalibrierung, Tests, Dokumentation, Projektmanagement \\ \hline
-\caption{Zuständigkeiten}\\
+\cellcolor{kopf}\textbf{Nr.} & \cellcolor{kopf}\textbf{Anforderung} & \cellcolor{kopf}\textbf{Min} & \cellcolor{kopf}\textbf{Soll} & \cellcolor{kopf}\textbf{Max} & \cellcolor{kopf}\textbf{Einheit} & \cellcolor{kopf}\textbf{Art} & \cellcolor{kopf}\textbf{Quelle} \\ \hline\endhead
+\multicolumn{8}{l}{\parbox{\linewidth}{\scriptsize \textbf{Legende:} Art: F = Festforderung (muss erfüllt werden), Z = Zielforderung (soll möglichst gut erfüllt werden), W = Wunsch. Quelle: LH = Lastenheft. Fortsetzung auf der nächsten Seite.}}\\
+\endfoot
+\multicolumn{8}{l}{\parbox{\linewidth}{\scriptsize \textbf{Legende:} Art: F = Festforderung (muss erfüllt werden), Z = Zielforderung (soll möglichst gut erfüllt werden), W = Wunsch. Quelle: LH = Lastenheft.}}\\
+\endlastfoot
+\anfkat{1}{Funktion}
+\anf{1.1}{Der Sensor muss eine einwirkende Kraft in eine messbare Änderung des elektrischen Widerstands umsetzen.}{}{}{}{}{F}{LH}
+\anf{1.2}{Die Widerstandsänderung muss mit einer Messschaltung (Wheatstone-Brücke) in eine Spannung umgewandelt werden.}{}{}{}{}{F}{LH}
+\anf{1.3}{Die Brückenspannung muss verstärkt und mit einem A/D-Wandler digitalisiert werden.}{}{}{}{}{F}{LH}
+\anf{1.4}{Aus dem Messsignal muss mit einer Kalibrierfunktion die Kraft in Newton berechnet werden.}{}{}{}{}{F}{LH}
+\anf{1.5}{Der Sensor muss am Kraft-Weg-Messplatz gegen eine Referenzkraftmessung kalibriert und geprüft werden können.}{}{}{}{}{F}{LH}
+\anf{1.6}{Der Sensor muss Druckkräfte in Richtung seiner Hauptachse messen.}{}{}{}{}{F}{Betreuer}
+\anf{1.7}{Der Sensor soll zusätzlich Zugkräfte erfassen können.}{}{}{}{}{W}{Betreuer}
+\anfkat{2}{Geometrie}
+\anf{2.1}{Die Länge des Sensorelements soll möglichst gering sein.}{}{30}{50}{\si{\milli\meter}}{Z}{}
+\anf{2.2}{Die Position und Größe der Krafteinleitungsfläche müssen definiert sein.}{}{}{}{}{F}{Annahme}
+\anf{2.3}{Das Sensorelement muss zwei Kontaktflächen für die elektrische Anbindung besitzen.}{25}{}{}{\si{\milli\meter\squared}}{F}{Annahme}
+\anf{2.4}{Der Sensor muss in den Kraft-Weg-Messplatz eingespannt oder aufgelegt werden können (mechanische Schnittstelle).}{}{}{}{}{F}{Annahme}
+\anfkat{4}{Kräfte}
+\anf{4.1}{Der Sensor muss einen Messbereich von \SI{0}{\newton} bis \SI{100}{\newton} erfassen können.}{0}{}{100}{\si{\newton}}{F}{Betreuer}
+\anf{4.2}{Die bleibende Verformung nach Entlastung darf höchstens \SI{1}{\percent} des Nennweges betragen.}{}{}{1}{\si{\percent}}{F}{Annahme}
+\anf{4.3}{Der Linearitätsfehler soll möglichst klein sein.}{}{3}{5}{\si{\percent}\,FS}{Z}{Hoffmann (Fachbuch)}
+\anf{4.4}{Die Hysterese soll möglichst klein sein.}{}{5}{10}{\si{\percent}\,FS}{Z}{Hoffmann (Fachbuch)}
+\anf{4.5}{Das Kriechen bzw.\ die Drift unter konstanter Last soll möglichst gering sein.}{}{}{}{}{Z}{}
+\anf{4.6}{Die Krafteinleitung darf sich unter Last nicht seitlich verschieben.}{}{}{2}{\si{\milli\meter}}{F}{Annahme}
+\anfkat{5}{Energie}
+\anf{5.1}{Die Elektronik muss über USB (\SI{5}{\volt}) oder ein Labornetzteil versorgt werden können.}{}{}{}{}{F}{}
+\anf{5.2}{Die elektrische Leistung im Sensorelement soll nur so hoch wie nötig sein, damit sich das Material nicht merklich erwärmt.}{}{}{}{}{Z}{}
+\anf{5.3}{Die Speisespannung der Brücke muss stabil sein (Peak-to-Peak-Schwankung).}{}{}{1}{\si{\percent}}{F}{Annahme}
+\anf{5.4}{Der Betrieb soll alternativ mit Akku oder Batterie möglich sein.}{}{}{}{}{W}{}
+\anfkat{6}{Stoff}
+\anf{6.1}{Der Temperaturkoeffizient des Trägermaterials soll möglichst gleich dem des leitfähigen PLA sein.}{}{}{}{}{Z}{Hoffmann (Fachbuch)}
+\anf{6.2}{Die Kontaktierung des leitfähigen PLA mit den Anschlussleitungen muss niederohmig sein (bezogen auf den Grundwiderstand).}{}{}{5}{\si{\percent}}{F}{Annahme}
+\anfkat{7}{Signal}
+\anf{7.1}{Die Verstärkung muss einstellbar sein, damit der Wandlerbereich ausgenutzt wird.}{10}{}{100}{--}{F}{Annahme}
+\anf{7.2}{Der A/D-Wandler muss das verstärkte Signal ausreichend fein auflösen.}{12}{16}{}{Bit}{F}{Annahme}
+\anf{7.3}{Die $t_{90}$-Ansprechzeit des Sensors darf \SI{500}{\milli\second} nicht überschreiten.}{}{}{500}{\si{\milli\second}}{F}{Annahme}
+\anfkat{9}{Ergonomie}
+\anf{9.1}{Eine Kurzanleitung für Aufbau, Kalibrierung und Messung muss vorliegen.}{}{}{3}{Seiten}{F}{LH}
+\anf{9.2}{Eine Messung soll mit möglichst wenigen Bedienschritten gestartet werden können.}{}{5}{10}{Schritte}{Z}{}
+\anf{9.3}{Die Auswertung soll mit einer GUI auch ohne Programmierkenntnisse möglich sein.}{}{}{}{}{W}{}
+\anfkat{10}{Fertigung}
+\anf{10.1}{Der DMS muss mit dem FDM-Druckverfahren aus leitfähigem PLA der Marke Protopasta mit einem Filamentdurchmesser von \SI{1.75}{\milli\meter} gefertigt werden.}{}{}{}{}{F}{Labor B001}
+\anf{10.2}{Die Druckparameter Temperatur, Geschwindigkeit und Infill sind zu dokumentieren.}{}{}{}{}{F}{LH}
+\anf{10.3}{Es müssen mindestens fünf baugleiche Sensorelemente gefertigt werden, um die Streuung bewerten zu können.}{}{}{}{}{F}{Annahme}
+\anf{10.4}{Für die Elektronik soll eine eigene Leiterplatte gefertigt werden.}{}{}{}{}{W}{}
+\anf{10.5}{Der DMS-Träger aus normalem PLA soll idealerweise im 3D-Druck gefertigt werden.}{}{}{}{}{W}{Betreuer}
+\anfkat{11}{Qualität}
+\anf{11.1}{Die Kraft-Spannung-Kennlinie muss mit mindestens fünf Laststufen aufgenommen werden.}{5}{}{}{Stufen}{F}{LH}
+\anf{11.2}{Alle Prüfergebnisse müssen in einem Prüfprotokoll mit Datum, Aufbau und Parametern festgehalten werden.}{}{}{}{}{F}{LH}
+\anfkat{12}{Montage}
+\anf{12.1}{Anschlussplan und Pinbelegung müssen dokumentiert sein.}{}{}{}{}{F}{LH}
+\anf{12.2}{Die Montagezeit je Sensor soll möglichst kurz sein.}{}{}{10}{\si{\minute}}{Z}{}
+\anf{12.3}{Der elektrische Anschluss soll ohne Löten erfolgen.}{}{}{}{}{W}{}
+\anf{12.5}{Der Sensor muss reproduzierbar und definiert im Prüfstand positioniert werden können (z.\,B.\ durch einen Anschlag).}{}{}{}{}{F}{LH}
+\anfkat{13}{Transport}
+\anf{13.1}{Lagerung nur zwischen \SI{0}{\degreeCelsius} und \SI{40}{\degreeCelsius}.}{0}{}{40}{\si{\degreeCelsius}}{F}{}
+\anfkat{17}{Kosten}
+\anf{17.1}{Das Gesamtbudget darf \SI{200}{\texteuro} nicht überschreiten.}{}{}{200}{\texteuro}{F}{LH}
+\anf{17.2}{Beschaffungen müssen vorab mit dem Betreuer abgestimmt werden.}{}{}{}{}{F}{LH}
+\anfkat{18}{Termine}
+\anf{18.1}{Der Bestellschein muss bis 05.11.2026 finalisiert werden.}{}{}{}{}{F}{LH}
+\anfkat{19}{Sonstige}
+\anf{19.1}{CAD-Dateien und Quellcode müssen in einer Versionsverwaltung gesichert werden.}{}{}{}{}{F}{LH}
+\anf{19.2}{Die Projektdokumentation muss Bericht, Zeichnungen, Schaltpläne und Quellcode enthalten.}{}{}{}{}{F}{LH}
 \end{longtable}}
 
 {\small\renewcommand{\arraystretch}{1.25}
@@ -264,59 +274,6 @@ U\_Brücke, U\_F, U\_s (analog); Befehle vom PC (Start, Stopp, Tara) & A/D-Wandl
 \caption{EVA-Formular}\\
 \end{longtable}}
 
-\section{Systemtechnik (Ausprägung)}
-Konkrete Ausführung, soweit festgelegt. Gelb markierte Werte werden bis zur Abgabe am 10.12.2026 ergänzt.
-
-{\small\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{|p{0.210\linewidth}|p{0.710\linewidth}|}
-\hline
-\cellcolor{kopf}\textbf{Komponente} & \cellcolor{kopf}\textbf{Ausprägung} \\ \hline\endhead
-DMS-Varianten & V1: 4 Bahnen, 1,5 mm breit, R$_0$ $\approx$ 20 k$\Omega$ $\cdot$ V2: 8 Bahnen, 1,0 mm, R$_0$ $\approx$ 60 k$\Omega$ $\cdot$ V3: Aufklebe-DMS 29 $\times$ 18 mm (Richtwerte aus $\rho$ $\approx$ 15 $\Omega\cdot$cm, gedruckt oft 2–5$\times$ höher) \\ \hline
-Einspannung & 2 $\times$ M4 bei x = 7,5 mm, Lastangriff M4 bei x = 60 mm (Hebelarm 45 mm) \\ \hline
-Erwartete Durchbiegung & ca. 1 mm bei 100 N (f = F$\cdot$l$^3$ / 3EI, E\_PLA $\approx$ 3,5 GPa) $\rightarrow$ Wegmessbereich 0–5 mm ausreichend \\ \hline
-Mikrocontroller & STM32 \offen{offen: genaues Board, z. B. Nucleo-Typ} \\ \hline
-Verstärker / ADC & \offen{offen: Bauteil laut Bestellung vom 05.11. eintragen} \\ \hline
-Wägezelle / Wegsensor & \offen{offen: Typ und Messbereich laut Bestellung eintragen} \\ \hline
-Software & Python 3, Bibliotheken pyserial, numpy, matplotlib; Datenformat CSV (Semikolon) \\ \hline
-\caption{Ausprägung der Komponenten}\\
-\end{longtable}}
-
-\section{Offene Punkte}
-{\small\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{|p{0.034\linewidth}|p{0.533\linewidth}|p{0.151\linewidth}|p{0.151\linewidth}|}
-\hline
-\cellcolor{kopf}\textbf{Nr.} & \cellcolor{kopf}\textbf{Offener Punkt} & \cellcolor{kopf}\textbf{Klärung mit} & \cellcolor{kopf}\textbf{bis} \\ \hline\endhead
-O1 & Belastungsart des DMS (Biegung, Zug oder Druck) & Prof. Pietsch & 10.12.2026 \\ \hline
-O2 & Messbereich: 0–100 N (AL, Antrag) – frühere Angabe 0–20 N gestrichen? & Prof. Pietsch & 10.12.2026 \\ \hline
-O3 & Bestellte Bauteile und Status der Meilensteine M2, M4, M5 eintragen & Team & 10.12.2026 \\ \hline
-O4 & Anforderungsliste: Weg-Anforderungen ergänzen, Gewichtung G für Z-Forderungen, Dopplung 12.1/12.4 & Team & 10.12.2026 \\ \hline
-\end{longtable}}
-
-\appendix
-\section*{Anhang}\addcontentsline{toc}{section}{Anhang}
-\subsection*{Glossar}
-{\small\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{|p{0.210\linewidth}|p{0.710\linewidth}|}
-\hline
-\cellcolor{kopf}\textbf{Begriff} & \cellcolor{kopf}\textbf{Erklärung} \\ \hline\endhead
-DMS & Dehnungsmessstreifen: Sensor, dessen elektrischer Widerstand sich mit der Dehnung ändert \\ \hline
-Wheatstone-Brücke & Schaltung aus vier Widerständen, die kleine Widerstandsänderungen in eine Spannung umsetzt \\ \hline
-k-Faktor & Empfindlichkeit eines DMS: ($\Delta$R/R$_0$)/$\varepsilon$ \\ \hline
-FS & Full Scale, Messbereichsendwert (hier 100 N) \\ \hline
-Hysterese & Unterschied der Kennlinie zwischen Be- und Entlastung \\ \hline
-FDM & Fused Deposition Modeling, 3D-Druck mit Filament \\ \hline
-MMS & Mensch-Maschine-Schnittstelle \\ \hline
-\end{longtable}}
-
-\subsection*{Quellen}
-\begin{itemize}
-  \item VDI 2519 Blatt 1:2001-12: Vorgehensweise bei der Erstellung von Lasten-/Pflichtenheften. Berlin: Beuth.
-  \item DIN 69901-5:2009-01: Projektmanagement – Projektmanagementsysteme – Teil 5: Begriffe.
-  \item Elgeneidy, K.; Neumann, G.; Jackson, M.; Lohse, N. (2018): Directly Printable Flexible Strain Sensors for Bending and Contact Feedback of Soft Actuators. Frontiers in Robotics and AI 5.
-  \item Hoffmann, K.: An Introduction to Measurements using Strain Gages. HBM.
-  \item Pietsch, K.: Vorlesungsfolien \glqq{}Erläuterungen LH/PH/Anforderungsliste\grqq{}, BHT, WS 2026/27.
-  \item Projektteam: Projektantrag (29.10.2026), Anforderungsliste Version 001 (02.11.2026).
-\end{itemize}
 \subsection*{Erklärung zur Verwendung von KI}
 Für die Erstellung dieses Entwurfs wurden KI-Werkzeuge eingesetzt. Die Verantwortung für die finalen Inhalte liegt vollständig bei den Autoren.
 
