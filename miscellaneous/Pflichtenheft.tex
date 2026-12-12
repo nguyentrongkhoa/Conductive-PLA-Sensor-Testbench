@@ -163,70 +163,56 @@ Die im Lastenheft gestellten Anforderungen wurden verfeinert und in der untenste
 \caption[]{Anforderungsliste (Fortsetzung)}\\
 \hline
 \cellcolor{kopf}\textbf{Nr.} & \cellcolor{kopf}\textbf{Anforderung} & \cellcolor{kopf}\textbf{Min} & \cellcolor{kopf}\textbf{Soll} & \cellcolor{kopf}\textbf{Max} & \cellcolor{kopf}\textbf{Einheit} & \cellcolor{kopf}\textbf{Art} & \cellcolor{kopf}\textbf{Quelle} \\ \hline\endhead
-\multicolumn{8}{l}{\parbox{\linewidth}{\scriptsize \textbf{Legende:} Art: F = Festforderung (muss erfüllt werden), Z = Zielforderung (soll möglichst gut erfüllt werden), W = Wunsch. Quelle: LH = Lastenheft. Fortsetzung auf der nächsten Seite.}}\\
+\multicolumn{8}{l}{\parbox{\linewidth}{\scriptsize \textbf{Legende:} Art: F = Festforderung (muss erfüllt werden), Z = Zielforderung (soll möglichst gut erfüllt werden), W = Wunsch. Quelle: LH-1 bis LH-3 = Anforderungen des Lastenhefts (1: Hysterese und Drift, 2: messtechnische Vermessung, 3: ohne Nullpunktkalibrierung), Annahme = Annahme des Projektteams. Fortsetzung auf der nächsten Seite.}}\\
 \endfoot
-\multicolumn{8}{l}{\parbox{\linewidth}{\scriptsize \textbf{Legende:} Art: F = Festforderung (muss erfüllt werden), Z = Zielforderung (soll möglichst gut erfüllt werden), W = Wunsch. Quelle: LH = Lastenheft.}}\\
+\multicolumn{8}{l}{\parbox{\linewidth}{\scriptsize \textbf{Legende:} Art: F = Festforderung (muss erfüllt werden), Z = Zielforderung (soll möglichst gut erfüllt werden), W = Wunsch. Quelle: LH-1 bis LH-3 = Anforderungen des Lastenhefts (1: Hysterese und Drift, 2: messtechnische Vermessung, 3: ohne Nullpunktkalibrierung), Annahme = Annahme des Projektteams.}}\\
 \endlastfoot
 \anfkat{1}{Funktion}
-\anf{1.1}{Der Sensor muss eine einwirkende Kraft in eine messbare Änderung des elektrischen Widerstands umsetzen.}{}{}{}{}{F}{LH}
-\anf{1.2}{Die Widerstandsänderung muss mit einer Messschaltung (Wheatstone-Brücke) in eine Spannung umgewandelt werden.}{}{}{}{}{F}{LH}
-\anf{1.3}{Die Brückenspannung muss verstärkt und mit einem A/D-Wandler digitalisiert werden.}{}{}{}{}{F}{LH}
-\anf{1.4}{Aus dem Messsignal muss mit einer Kalibrierfunktion die Kraft in Newton berechnet werden.}{}{}{}{}{F}{LH}
-\anf{1.5}{Der Sensor muss am Kraft-Weg-Messplatz gegen eine Referenzkraftmessung kalibriert und geprüft werden können.}{}{}{}{}{F}{LH}
-\anf{1.6}{Der Sensor muss Druckkräfte in Richtung seiner Hauptachse messen.}{}{}{}{}{F}{Betreuer}
-\anf{1.7}{Der Sensor soll zusätzlich Zugkräfte erfassen können.}{}{}{}{}{W}{Betreuer}
+\anf{1.1}{Der Sensor muss eine einwirkende Kraft in eine messbare Änderung des elektrischen Widerstands umsetzen.}{}{}{}{}{F}{Projektantrag}
+\anf{1.2}{Die Widerstandsänderung muss mit einer Messschaltung in eine Spannung umgewandelt werden.}{}{}{}{}{F}{Annahme}
+\anf{1.3}{Aus dem Messsignal muss mit einer Kalibrierfunktion die Kraft in Newton berechnet werden.}{}{}{}{}{F}{Annahme}
+\anf{1.4}{Der Sensor muss ohne Nullpunktkalibrierung eingesetzt werden können.}{}{}{}{}{F}{LH-3}
 \anfkat{2}{Geometrie}
 \anf{2.1}{Die Länge des Sensorelements soll möglichst gering sein.}{}{30}{50}{\si{\milli\meter}}{Z}{}
 \anf{2.2}{Die Position und Größe der Krafteinleitungsfläche müssen definiert sein.}{}{}{}{}{F}{Annahme}
 \anf{2.3}{Das Sensorelement muss zwei Kontaktflächen für die elektrische Anbindung besitzen.}{25}{}{}{\si{\milli\meter\squared}}{F}{Annahme}
-\anf{2.4}{Der Sensor muss in den Kraft-Weg-Messplatz eingespannt oder aufgelegt werden können (mechanische Schnittstelle).}{}{}{}{}{F}{Annahme}
-\anfkat{4}{Kräfte}
-\anf{4.1}{Der Sensor muss einen Messbereich von \SI{0}{\newton} bis \SI{100}{\newton} erfassen können.}{0}{}{100}{\si{\newton}}{F}{Betreuer}
-\anf{4.2}{Die bleibende Verformung nach Entlastung darf höchstens \SI{1}{\percent} des Nennweges betragen.}{}{}{1}{\si{\percent}}{F}{Annahme}
-\anf{4.3}{Der Linearitätsfehler soll möglichst klein sein.}{}{3}{5}{\si{\percent}\,FS}{Z}{Hoffmann (Fachbuch)}
-\anf{4.4}{Die Hysterese soll möglichst klein sein.}{}{5}{10}{\si{\percent}\,FS}{Z}{Hoffmann (Fachbuch)}
-\anf{4.5}{Das Kriechen bzw.\ die Drift unter konstanter Last soll möglichst gering sein.}{}{}{}{}{Z}{}
-\anf{4.6}{Die Krafteinleitung darf sich unter Last nicht seitlich verschieben.}{}{}{2}{\si{\milli\meter}}{F}{Annahme}
-\anfkat{5}{Energie}
-\anf{5.1}{Die Elektronik muss über USB (\SI{5}{\volt}) oder ein Labornetzteil versorgt werden können.}{}{}{}{}{F}{}
-\anf{5.2}{Die elektrische Leistung im Sensorelement soll nur so hoch wie nötig sein, damit sich das Material nicht merklich erwärmt.}{}{}{}{}{Z}{}
-\anf{5.3}{Die Speisespannung der Brücke muss stabil sein (Peak-to-Peak-Schwankung).}{}{}{1}{\si{\percent}}{F}{Annahme}
-\anf{5.4}{Der Betrieb soll alternativ mit Akku oder Batterie möglich sein.}{}{}{}{}{W}{}
-\anfkat{6}{Stoff}
-\anf{6.1}{Der Temperaturkoeffizient des Trägermaterials soll möglichst gleich dem des leitfähigen PLA sein.}{}{}{}{}{Z}{Hoffmann (Fachbuch)}
-\anf{6.2}{Die Kontaktierung des leitfähigen PLA mit den Anschlussleitungen muss niederohmig sein (bezogen auf den Grundwiderstand).}{}{}{5}{\si{\percent}}{F}{Annahme}
-\anfkat{7}{Signal}
-\anf{7.1}{Die Verstärkung muss einstellbar sein, damit der Wandlerbereich ausgenutzt wird.}{10}{}{100}{--}{F}{Annahme}
-\anf{7.2}{Der A/D-Wandler muss das verstärkte Signal ausreichend fein auflösen.}{12}{16}{}{Bit}{F}{Annahme}
-\anf{7.3}{Die $t_{90}$-Ansprechzeit des Sensors darf \SI{500}{\milli\second} nicht überschreiten.}{}{}{500}{\si{\milli\second}}{F}{Annahme}
-\anfkat{9}{Ergonomie}
-\anf{9.1}{Eine Kurzanleitung für Aufbau, Kalibrierung und Messung muss vorliegen.}{}{}{3}{Seiten}{F}{LH}
-\anf{9.2}{Eine Messung soll mit möglichst wenigen Bedienschritten gestartet werden können.}{}{5}{10}{Schritte}{Z}{}
-\anf{9.3}{Die Auswertung soll mit einer GUI auch ohne Programmierkenntnisse möglich sein.}{}{}{}{}{W}{}
-\anfkat{10}{Fertigung}
-\anf{10.1}{Der DMS muss mit dem FDM-Druckverfahren aus leitfähigem PLA der Marke Protopasta mit einem Filamentdurchmesser von \SI{1.75}{\milli\meter} gefertigt werden.}{}{}{}{}{F}{Labor B001}
-\anf{10.2}{Die Druckparameter Temperatur, Geschwindigkeit und Infill sind zu dokumentieren.}{}{}{}{}{F}{LH}
-\anf{10.3}{Es müssen mindestens fünf baugleiche Sensorelemente gefertigt werden, um die Streuung bewerten zu können.}{}{}{}{}{F}{Annahme}
-\anf{10.4}{Für die Elektronik soll eine eigene Leiterplatte gefertigt werden.}{}{}{}{}{W}{}
-\anf{10.5}{Der DMS-Träger aus normalem PLA soll idealerweise im 3D-Druck gefertigt werden.}{}{}{}{}{W}{Betreuer}
-\anfkat{11}{Qualität}
-\anf{11.1}{Die Kraft-Spannung-Kennlinie muss mit mindestens fünf Laststufen aufgenommen werden.}{5}{}{}{Stufen}{F}{LH}
-\anf{11.2}{Alle Prüfergebnisse müssen in einem Prüfprotokoll mit Datum, Aufbau und Parametern festgehalten werden.}{}{}{}{}{F}{LH}
-\anfkat{12}{Montage}
-\anf{12.1}{Anschlussplan und Pinbelegung müssen dokumentiert sein.}{}{}{}{}{F}{LH}
-\anf{12.2}{Die Montagezeit je Sensor soll möglichst kurz sein.}{}{}{10}{\si{\minute}}{Z}{}
-\anf{12.3}{Der elektrische Anschluss soll ohne Löten erfolgen.}{}{}{}{}{W}{}
-\anf{12.5}{Der Sensor muss reproduzierbar und definiert im Prüfstand positioniert werden können (z.\,B.\ durch einen Anschlag).}{}{}{}{}{F}{LH}
-\anfkat{13}{Transport}
-\anf{13.1}{Lagerung nur zwischen \SI{0}{\degreeCelsius} und \SI{40}{\degreeCelsius}.}{0}{}{40}{\si{\degreeCelsius}}{F}{}
-\anfkat{17}{Kosten}
-\anf{17.1}{Das Gesamtbudget darf \SI{200}{\texteuro} nicht überschreiten.}{}{}{200}{\texteuro}{F}{LH}
-\anf{17.2}{Beschaffungen müssen vorab mit dem Betreuer abgestimmt werden.}{}{}{}{}{F}{LH}
-\anfkat{18}{Termine}
-\anf{18.1}{Der Bestellschein muss bis 05.11.2026 finalisiert werden.}{}{}{}{}{F}{LH}
-\anfkat{19}{Sonstige}
-\anf{19.1}{CAD-Dateien und Quellcode müssen in einer Versionsverwaltung gesichert werden.}{}{}{}{}{F}{LH}
-\anf{19.2}{Die Projektdokumentation muss Bericht, Zeichnungen, Schaltpläne und Quellcode enthalten.}{}{}{}{}{F}{LH}
+\anfkat{3}{Kräfte}
+\anf{3.1}{Der Sensor muss einen Messbereich von \SI{0}{\newton} bis \SI{100}{\newton} erfassen können.}{0}{}{100}{\si{\newton}}{F}{Betreuer}
+\anf{3.2}{Die bleibende Verformung nach Entlastung darf höchstens \SI{1}{\percent} des Nennweges betragen.}{}{}{1}{\si{\percent}}{F}{Annahme}
+\anf{3.3}{Der Linearitätsfehler soll möglichst klein sein.}{}{3}{5}{\si{\percent}\,FS}{Z}{Hoffmann (Fachbuch)}
+\anf{3.4}{Die Hysterese soll möglichst klein sein.}{}{5}{10}{\si{\percent}\,FS}{Z}{LH-1; Hoffmann (Fachbuch)}
+\anf{3.5}{Das Kriechen bzw.\ die Drift unter konstanter Last soll möglichst gering sein.}{}{}{}{}{Z}{LH-1}
+\anf{3.6}{Die Krafteinleitung darf sich unter Last nicht seitlich verschieben.}{}{}{2}{\si{\milli\meter}}{F}{Annahme}
+\anfkat{4}{Energie}
+\anf{4.1}{Die Elektronik muss über USB (\SI{5}{\volt}) oder ein Labornetzteil versorgt werden können.}{}{}{}{}{F}{}
+\anf{4.2}{Die elektrische Leistung im Sensorelement soll nur so hoch wie nötig sein, damit sich das Material nicht merklich erwärmt.}{}{}{}{}{Z}{}
+\anf{4.3}{Der Betrieb soll alternativ mit Akku oder Batterie möglich sein.}{}{}{}{}{W}{}
+\anfkat{5}{Stoff}
+\anf{5.1}{Die Kontaktierung des leitfähigen PLA mit den Anschlussleitungen muss niederohmig sein (bezogen auf den Grundwiderstand).}{}{}{5}{\si{\percent}}{F}{Annahme}
+\anfkat{6}{Ergonomie}
+\anf{6.1}{Eine Kurzanleitung für Aufbau, Kalibrierung und Messung muss vorliegen.}{}{}{3}{Seiten}{F}{Projektantrag}
+\anf{6.2}{Eine Messung soll mit möglichst wenigen Bedienschritten gestartet werden können.}{}{5}{10}{Schritte}{Z}{}
+\anf{6.3}{Die Kraftanzeige und -auswertung muss an einem Bildschirm erfolgen.}{}{}{}{}{F}{}
+\anfkat{7}{Fertigung}
+\anf{7.1}{Der DMS muss mit dem FDM-Druckverfahren aus leitfähigem PLA der Marke Protopasta mit einem Filamentdurchmesser von \SI{1.75}{\milli\meter} gefertigt werden.}{}{}{}{}{F}{Labor B001}
+\anf{7.2}{Die Druckparameter Temperatur, Geschwindigkeit und Infill sind zu dokumentieren.}{}{}{}{}{F}{Annahme}
+\anf{7.3}{Es müssen mindestens fünf baugleiche Sensorelemente gefertigt werden, um die Streuung bewerten zu können.}{}{}{}{}{F}{Annahme}
+\anf{7.4}{Für die Elektronik soll eine eigene Leiterplatte gefertigt werden.}{}{}{}{}{W}{}
+\anfkat{8}{Qualität}
+\anf{8.1}{Die Kraft-Spannung-Kennlinie muss mit mindestens 20 Laststufen aufgenommen werden.}{20}{}{}{Stufen}{F}{LH-2}
+\anf{8.2}{Alle Prüfergebnisse müssen im technischen Bericht mit Datum, Aufbau und Parametern festgehalten werden.}{}{}{}{}{F}{LH-2}
+\anfkat{9}{Montage}
+\anf{9.1}{Anschlussplan und Pinbelegung müssen dokumentiert sein.}{}{}{}{}{F}{Projektantrag}
+\anf{9.2}{Die Montagezeit je Sensor soll möglichst kurz sein.}{}{}{10}{\si{\minute}}{Z}{}
+\anf{9.3}{Der Sensor muss reproduzierbar und definiert im Prüfstand positioniert werden können.}{}{}{}{}{F}{Annahme}
+\anfkat{10}{Kosten}
+\anf{10.1}{Das Gesamtbudget darf \SI{200}{\texteuro} nicht überschreiten.}{}{}{200}{\texteuro}{F}{Projektantrag}
+\anf{10.2}{Beschaffungen müssen vorab mit dem Betreuer abgestimmt werden.}{}{}{}{}{F}{Annahme}
+\anfkat{11}{Termine}
+\anf{11.1}{Der Bestellschein muss bis 05.11.2026 finalisiert werden.}{}{}{}{}{F}{Projektantrag}
+\anfkat{12}{Sonstige}
+\anf{12.1}{CAD-Dateien und Quellcode müssen in einer Versionsverwaltung gesichert werden.}{}{}{}{}{F}{Annahme}
+\anf{12.2}{Die Projektdokumentation muss Bericht, Zeichnungen, Schaltpläne und Quellcode enthalten.}{}{}{}{}{F}{Projektantrag}
 \end{longtable}}
 
 {\small\renewcommand{\arraystretch}{1.25}
@@ -245,7 +231,7 @@ M9 Technischer Bericht, Übergabe an Labor & 28.01.2027 & geplant \\ \hline
 \caption{Meilensteine (aus dem Projektantrag)}\\
 \end{longtable}}
 
-\textbf{Kosten:} Sachkosten geplant 187 € (inkl. 10 \% Reserve) bei einem Limit von 200 €. Beschaffungen werden vorab mit dem Betreuer abgestimmt (AL 17.2). \textbf{Berichtswesen:} wöchentlicher Stand im Übungstermin (donnerstags), Zwischenergebnisse in der Vorführung am 17.12.2026, Abschluss mit dem technischen Bericht.
+\textbf{Kosten:} Sachkosten geplant 187 € (inkl. 10 \% Reserve) bei einem Limit von 200 €. Beschaffungen werden vorab mit dem Betreuer abgestimmt (AL 10.2). \textbf{Berichtswesen:} wöchentlicher Stand im Übungstermin (donnerstags), Zwischenergebnisse in der Vorführung am 17.12.2026, Abschluss mit dem technischen Bericht.
 
 \section{Systemtechnische Lösungen}
 Ausgewählte Lösungen je Teilsystem. Begründung und Alternativen werden im technischen Bericht dokumentiert.
