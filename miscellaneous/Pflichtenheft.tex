@@ -88,19 +88,21 @@ eingesetzt werden.
 
 \subsection{Lieferumfang}
 
-In Abstimmung mit dem Auftraggeber haben sich folgende Liefergegenstände ergeben:
+In Abstimmung mit dem Auftraggeber und auf Grundlage des Lastenhefts (Kapitel 5.1 und 6) haben sich folgende Liefergegenstände ergeben:
 
 {\small\renewcommand{\arraystretch}{1.25}
 \begin{longtable}{|p{0.046\linewidth}|p{0.445\linewidth}|p{0.404\linewidth}|}
 \hline
 \cellcolor{kopf}\textbf{Nr.} & \cellcolor{kopf}\textbf{Liefergegenstand} & \cellcolor{kopf}\textbf{Abnahmekriterium} \\ \hline\endhead
-L1 & Funktionsmuster & Erste Kraftmessungsvorführung am 17.12.2026 mit Kalibriergewichten, Kraft wird am PC angezeigt; Erfolgsbewertung durch Prof. Pietsch \\ \hline
+L1 & Funktionsmuster & Laborvorführung am 17.12.2026 mit mindestens zwei Teilfunktionen: F1 Widerstand bei Belastung des Messsensors auswerten, F2 Linearität des Kraftsensors bestimmen; Kraft wird am PC angezeigt; Erfolgsbewertung durch Prof. Pietsch \\ \hline
 L2 & DMS-Prüflinge aus leitendem PLA (mind. 5 baugleiche Stück) mit CAD-Daten & Widerstandsänderung unter Last messbar; Kennlinie aufgenommen \\ \hline
-L3 & Mess- und Auswertesoftware & Echtzeitanzeige der Sensorkennlinie; Export der Messdaten z.\,B. im CSV-Format \\ \hline
-L4 & Pflichtenheft, Anforderungsliste, Projektplan & Abgabe am 10.12.2026; Erfolgsbewertung durch Projektbetreuer \\ \hline
-L5 & Technische Zeichnung des Gesamtmessaufbaus & Fristgerechte Abgabe am 28.01.2027 \\ \hline
-L6 & Technischer Bericht & Fristgerechte Abgabe am 28.01.2027 \\ \hline
-L7 & Dokumentation mit Kurzanleitung, Schaltplänen und Quellcode & Fristgerechte Abgabe am 28.01.2027; Studierende können eine Messung ohne Hilfe durchführen \\ \hline
+L3 & Mess- und Auswertesoftware (Steuer- bzw. Messprogramm) mit kommentiertem Quellcode & Echtzeitanzeige der Kurve; Export der Messdaten z.\,B. im CSV-Format \\ \hline
+L4 & Pflichtenheft, Anforderungsliste, Projektplan mit Ablaufplanung (Arbeitspakete) & Abgabe am 10.12.2026; je Bearbeiter mindestens zwei detailliert beschriebene, mit dem Auftraggeber abgestimmte Arbeitspakete; Projektplan in ProjectLibre mit Vorgangsliste, Gantt-Diagramm und Basisplan; Erfolgsbewertung durch Prof. Pietsch \\ \hline
+L5 & Schematische Darstellung (Visualisierung) der Funktion des Systems & Eigenständig erstellte Schwarz-Weiß-Strichzeichnung, höchstens DIN A4, mit Bildunterschrift und Legende, kein schattiertes CAD-Bild \\ \hline
+L6 & CAD-Modell des Funktionsmusters (Creo Parametric) mit abgeleitetem Zeichnungssatz & Sinnvolles Nummernsystem; Fristgerechte Abgabe am 28.01.2027 \\ \hline
+L7 & Schaltplan des Funktionsmusters & Normsymbole, nachvollziehbare Verdrahtung mit Pinbelegungstabelle; in der Produktdatenbank abgelegt \\ \hline
+L8 & Technischer Bericht & Fristgerechte Abgabe am 28.01.2027 \\ \hline
+L9 & Dokumentation mit Betriebsanleitung (Kurzanleitung) und Softwaredokumentation & Fristgerechte Abgabe am 28.01.2027; alle Unterlagen, Quellcode und Schaltplan auf dem Projektlaufwerk (BHT Nextcloud) abgelegt; Studierende können eine Messung ohne Hilfe durchführen \\ \hline
 \caption{Lieferumfang}\\
 \end{longtable}}
 
@@ -211,6 +213,191 @@ Die im Lastenheft gestellten Anforderungen wurden verfeinert und in der untenste
 \anf{12.2}{Die Projektdokumentation muss Bericht, Zeichnungen, Schaltpläne und Quellcode enthalten.}{}{}{}{}{F}{Projektantrag}
 \end{longtable}}
 
+
+\section{Projektumsetzung}
+
+\subsection{Projektorganisation und Vorgehen}
+
+Das Projekt wird im Wintersemester 2026/27 von einem Zweierteam bearbeitet. Betreuer und Auftraggeber ist Prof. Dr.-Ing. Karsten Pietsch. 
+Die Aufgaben sind nach den Fachkenntnissen im Team verteilt (Tabelle~\ref{tab:rollen}); Projektmanagement, Dokumentation und Versuche werden gemeinsam bearbeitet.
+
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|p{0.20\linewidth}|p{0.25\linewidth}|p{0.43\linewidth}|}
+\hline
+\cellcolor{kopf}\textbf{Name} & \cellcolor{kopf}\textbf{Rolle} & \cellcolor{kopf}\textbf{Schwerpunkte} \\ \hline\endhead
+Khoa Nguyen & Elektronikentwicklung und Programmierung & Messschaltung, Mikrocontroller (STM32), Firmware, Mess- und Auswertesoftware, Schaltplan \\ \hline
+Joffre Nunez Rodriguez & CAD-Konstruktion und Fertigung & Konstruktion in Creo Parametric, 3D-Druck, FEM-Simulation, Zeichnungssatz \\ \hline
+\caption{Rollen im Projektteam}\label{tab:rollen}\\
+\end{longtable}}
+
+Das Vorgehen gliedert sich in Anforderungsklärung, Konzeption, Entwurf und Simulation, Fertigung, Inbetriebnahme sowie Verifikation. 
+Zunächst werden die Teilsysteme (Sensor, Messkette, Software, Messplatz) einzeln aufgebaut und getestet. Anschließend wird das Gesamtsystem 
+in Betrieb genommen, verifiziert und optimiert. Die Labornutzung ist laut Projektantrag auf die Übungszeiten (donnerstags 12:15 bis 14:30 Uhr) beschränkt; 
+Druck- und Messvorgänge sind im Projektplan entsprechend mit mehreren Tagen angesetzt.
+
+Die Arbeit ist in fünf Arbeitspakete gegliedert (Tabelle~\ref{tab:ap}), die am 12.11.2026 (M3) vorgestellt wurden und im Dokument „Beschreibung der Arbeitspakete“ 
+im Einzelnen beschrieben sind. Im Projektplan (Abschnitt~\ref{sec:terminplanung}) sind sie in neun Projektphasen mit insgesamt 53 Vorgängen weiter untergliedert.
+
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|p{0.05\linewidth}|p{0.27\linewidth}|p{0.38\linewidth}|p{0.15\linewidth}|}
+\hline
+\cellcolor{kopf}\textbf{AP} & \cellcolor{kopf}\textbf{Bezeichnung} & \cellcolor{kopf}\textbf{Inhalt} & \cellcolor{kopf}\textbf{Verantwortlich} \\ \hline\endhead
+AP 1 & Projektmanagement, Konzeption und Anforderungsanalyse & Lasten- und Pflichtenheft, Anforderungsliste, Stand der Technik, Schnittstellen, Zeit- und Budgetplanung & Beide \\ \hline
+AP 2 & Mechanische Konstruktion und CAD & CAD-Modelle von Sensor, Substrat, Verformungskörper und Probenhalterung, 3D-Druck der Prototypen, Beschaffung mechanischer Komponenten & Nunez Rodriguez \\ \hline
+AP 3 & Elektrotechnik und Sensoranbindung & Kontaktierung der Sensoren, Wheatstone-Brücke, Verkabelung, Signalverstärkung, Anbindung an den Mikrocontroller & Nguyen \\ \hline
+AP 4 & Softwareentwicklung und Steuerung & Firmware zur Datenerfassung und Motorsteuerung, Echtzeitanzeige der Kennlinie, Filter- und Kalibrieralgorithmen & Nguyen \\ \hline
+AP 5 & Systemintegration, Kalibrierung und Dokumentation & Inbetriebnahme des Gesamtsystems, Kalibrierung mit Referenzlasten, Versuche, technischer Bericht, Bedienungsanleitung, Übergabe an das Labor & Beide \\ \hline
+\caption{Arbeitspakete}\label{tab:ap}\\
+\end{longtable}}
+
+Die wichtigsten Projektrisiken und die geplanten Gegenmaßnahmen sind in Tabelle~\ref{tab:risiken} zusammengestellt (W.\ = Eintrittswahrscheinlichkeit, A.\ = Auswirkung).
+
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|p{0.05\linewidth}|p{0.36\linewidth}|p{0.07\linewidth}|p{0.07\linewidth}|p{0.30\linewidth}|}
+\hline
+\cellcolor{kopf}\textbf{Nr.} & \cellcolor{kopf}\textbf{Risiko} & \cellcolor{kopf}\textbf{W.} & \cellcolor{kopf}\textbf{A.} & \cellcolor{kopf}\textbf{Gegenmaßnahme} \\ \hline\endhead
+R1 & Kontaktierung des PLA-Sensors unzuverlässig (Übergangswiderstand, Drift) & hoch & hoch & Mehrere Kontaktvarianten früh testen, Vorgehen nach Elgeneidy et al. \\ \hline
+R2 & Widerstandsänderung zu klein, starkes Rauschen & mittel & hoch & Wheatstone-Brücke, Verstärker, digitale Filter \\ \hline
+R3 & Lieferverzug von Bauteilen & mittel & mittel & Früh bestellen, Alternativen aus dem Labor \\ \hline
+R4 & Zeitknappheit oder Abwesenheit eines Teammitglieds & mittel & mittel & Pufferzeiten, klare Aufgabenverteilung, gemeinsame Dokumentation \\ \hline
+R5 & Budgetüberschreitung & gering & mittel & Reserve einplanen, vorhandene Laborteile nutzen \\ \hline
+\caption{Projektrisiken (aus dem Projektantrag)}\label{tab:risiken}\\
+\end{longtable}}
+
+\subsection{Technisches Konzept}
+
+\subsubsection{Funktionsprinzip}
+
+Der Kraftsensor nutzt den piezoresistiven Effekt von leitfähigem PLA (cPLA): Eine Dehnung $\varepsilon$ ändert den elektrischen Widerstand des Sensors, 
+wobei die relative Widerstandsänderung über die Dehnungsempfindlichkeit $k$ mit der Dehnung zusammenhängt, $\Delta R / R_0 = k \cdot \varepsilon$. 
+Die zu messende Kraft $F$ wirkt auf die Krafteinleitungsfläche am freien Ende eines einseitig eingespannten, rechteckigen Verformungskörpers aus Stahl und biegt diesen. 
+In der Nähe der Einspannung ist ein PLA-Substrat aufgeklebt, das den mäanderförmigen Sensor aus cPLA trägt und elektrisch vom Stahl isoliert. 
+Die Verformung des Balkens dehnt den Mäander, sodass sich sein Widerstand vom Grundwiderstand $R_0$ auf $R_0 + \Delta R_0$ ändert (Bild~\ref{fig:konzept}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{bilder/Konzept.pdf}
+  \caption{Schematische Darstellung des Sensorkonzepts mit Verformungskörper, Mäandersensor und Messbrücke}\label{fig:konzept}
+\end{figure}
+
+Der Sensor bildet zusammen mit drei Festwiderständen $R_0$ eine Wheatstone-Viertelbrücke, die die Widerstandsänderung in die Brückenspannung $U_\mathrm{A}$ umsetzt. 
+Ein Messverstärker mit dem Verstärkungsfaktor $G$ verstärkt diese Spannung. Nach der Digitalisierung berechnet die Auswertesoftware am PC mit einer Kalibrierfunktion 
+die Kraft in Newton und zeigt sie an (AL~1.1 bis 1.3, 6.3).
+
+\subsubsection{Sensorelement und Verformungskörper}
+
+Die Messstruktur ist ein Mäander aus leitfähigem PLA der Marke Protopasta. Sie wird in Creo Parametric parametrisiert modelliert (unter anderem Anzahl, Breite und Abstand der Schenkel, 
+aktive Länge sowie Lage der Start- und Endschleife), damit sich Geometrievarianten für die Untersuchung einfach erzeugen lassen. Das Substrat ist eine rechteckige PLA-Platte mit einer Aussparung 
+in Form des Mäanders, in die der Sensor eingebettet wird. Sensor und Substrat werden getrennt gedruckt und anschließend auf den Verformungskörper geklebt. 
+Über den Parameter \texttt{SUBSTRATE\_OFFSET} wird der Abstand des Substrats zur Einspannfläche festgelegt und damit die Dehnung im Mäander gezielt eingestellt (Bild~\ref{fig:gesamt}). 
+Der Grundwiderstand $R_0$ liegt nach den bisherigen Rechnungen im Bereich einiger zehn Kiloohm. Der Verformungskörper muss den Messbereich von 0 bis 100~N 
+ohne nennenswerte bleibende Verformung aufnehmen (AL~3.1, 3.2).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{bilder/Gesamt.png}
+  \caption{Baugruppe aus Verformungskörper, PLA-Substrat und Kraftsensor (CAD-Modell)}\label{fig:gesamt}
+\end{figure}
+
+\subsubsection{Auslegung und FEM-Simulation}
+
+Damit nur Prototypen mit den gewünschten Eigenschaften (Grundwiderstand $R_0$, relative Widerstandsänderung $\Delta R / R_0$, Dehnungsempfindlichkeit $k$) gefertigt werden müssen, 
+wird das dreiteilige Gesamtsystem vorab in ANSYS (Version 2026~R1) als gekoppelte Struktur-Elektrik-Simulation (\texttt{Coupled-Field-Static}) berechnet. 
+Die Geometrie wird als STEP-Datei aus Creo exportiert, weil die ANSYS-Schnittstelle nur Creo-Versionen bis Creo~12 unterstützt, im Projekt aber Creo 13 eingesetzt wird. 
+Das cPLA wird wegen des Druckverfahrens als orthotropes Material modelliert (spezifischer Widerstand in der Schichtebene \SI{0.3}{\ohm\meter}, in Druckrichtung \SI{1.15}{\ohm\meter}). 
+Die Last steigt in der Simulation linear bis \SI{100}{\newton}; am Sensor wird ein konstanter Strom von \SI{1}{\milli\ampere} eingeprägt, sodass sich der Widerstand direkt aus der Spannung ergibt. 
+Die Simulationsergebnisse werden durch analytische Handrechnungen plausibilisiert und später mit den Messergebnissen verglichen. Die Ergebnisse dokumentiert der technische Bericht.
+
+\subsubsection{Fertigung und Kontaktierung}
+
+Die Sensoren werden im FDM-Verfahren auf dem Raise3D Pro2 des Labors B 001 aus leitfähigem PLA von Protopasta (Filamentdurchmesser \SI{1.75}{\milli\meter}) gedruckt; 
+das Substrat besteht aus normalem PLA (AL~7.1). Druckparameter wie Temperatur, Geschwindigkeit und Infill werden dokumentiert (AL~7.2). 
+Um die Streuung bewerten zu können, werden mindestens fünf baugleiche Sensorelemente gefertigt (AL~7.3).
+
+Die elektrische Kontaktierung ist ein zentrales Risiko (R1), weil sich ein Übergangswiderstand, der von Druck, Temperatur oder Kabelbewegung abhängt, nicht von einer echten Widerstandsänderung des Mäanders unterscheiden lässt. 
+Normales Löten scheidet bei cPLA aus. In der Literatur (unter anderem Elgeneidy et al., 2018, und die Masterarbeit von Jasper) haben sich eingeschmolzene Kupferdrähte bewährt, während Klemmen und Kupferklebeband als instabil gelten. 
+In einem Vorversuch mit Probestreifen werden deshalb ein eingeschmolzener Draht, derselbe Draht mit zusätzlichem Protopasta, Silberleitlack bzw.\ Leitepoxid sowie eine Schraubklemme als Referenz verglichen. 
+Bewertet werden der Übergangswiderstand und seine Stabilität. Die Kontaktflächen liegen außerhalb der gedehnten Zone, und die Anschlussdrähte werden mechanisch entlastet. 
+Der Übergangswiderstand darf höchstens \SI{5}{\percent} des Grundwiderstands betragen (AL~5.1). \offen{Gewähltes Kontaktierungsverfahren nach dem Vorversuch eintragen}
+
+\subsubsection{Messkette, Messplatz und Software}
+
+Die Brückenspannung wird mit dem vorhandenen DMS-Brückenmessverstärker GSV-3USB (Eingangsempfindlichkeit \SI{2}{\milli\volt\per\volt}, USB-Anbindung) verstärkt und am PC aufgezeichnet. 
+Die Brücke wird mit Präzisionswiderständen und Trimmer passend zum gemessenen Grundwiderstand des jeweiligen Sensors abgeglichen, sodass die Brückenspannung im unbelasteten Zustand nahe null liegt und im Einsatz keine Nullpunktkalibrierung nötig sein soll (AL~1.4). 
+\offen{Prüfen, ob dieser Ansatz die Anforderung ohne Nullpunktkalibrierung erfüllt (Drift)}
+
+Als Referenz für die aufgebrachte Kraft dient eine Wägezelle (\SI{10}{\kilo\gram}) mit HX711; für die Temperaturerfassung sind DS18B20-Sensoren beschafft. 
+Der vorhandene, nicht funktionstüchtige Kraft-Weg-Messplatz (Schrittmotor mit Spindel) wird instand gesetzt und mit angepassten Probenhalterungen für den Verformungskörper ausgestattet. 
+Ein Mikrocontroller (STM32) übernimmt Motorsteuerung und Messdatenerfassung; für die Digitalisierung stehen 16-Bit-Wandler vom Typ ADS1115 zur Verfügung.
+
+Die Software besteht aus der Firmware des Mikrocontrollers und einem PC-Programm (Python oder MATLAB). Es zeigt die Kennlinie in Echtzeit am Bildschirm an (AL~6.3), 
+filtert die Messdaten, berechnet die Kraft mit der Kalibrierfunktion und exportiert die Daten im CSV-Format. Der Quellcode wird kommentiert, versioniert und auf dem Projektlaufwerk abgelegt (AL~12.1).
+
+\subsubsection{Verifikation}
+
+Die Verifikation erfolgt in zwei Stufen. Bei der Laborvorführung am 17.12.2026 werden die vom Lastenheft festgelegten Teilfunktionen gezeigt: \textbf{F1} Widerstand bei Belastung des Messsensors auswerten 
+und \textbf{F2} Linearität des Kraftsensors bestimmen. Danach folgen die Kalibrierung mit bekannten Gewichten sowie die Versuchsreihen nach einem Versuchsplan (DoE) mit dem GSV-3USB. 
+Tabelle~\ref{tab:nachweis} ordnet die wichtigsten Anforderungen den geplanten Nachweisen zu.
+
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|p{0.30\linewidth}|p{0.08\linewidth}|p{0.47\linewidth}|}
+\hline
+\cellcolor{kopf}\textbf{Anforderung} & \cellcolor{kopf}\textbf{AL} & \cellcolor{kopf}\textbf{Nachweis} \\ \hline\endhead
+Messbereich 0 bis 100~N & 3.1 & Kalibrierung mit bekannten Gewichten und Referenzwägezelle bis \SI{100}{\newton} \\ \hline
+Linearität & 3.3 & Kennlinie mit mindestens 20 Laststufen, Regression und Linearitätsfehler in \si{\percent}\,FS (AL~8.1) \\ \hline
+Hysterese & 3.4 & Be- und Entlastungsreihen, Vergleich der Kennlinienäste \\ \hline
+Drift und Kriechen & 3.5 & Messung unter konstanter Last über die Zeit \\ \hline
+Einsatz ohne Nullpunktkalibrierung & 1.4 & Brückenspannung im unbelasteten Zustand über mehrere Messtage beobachten \\ \hline
+Streuung zwischen Sensoren & 7.3 & Vergleich der mindestens fünf baugleichen Sensorelemente \\ \hline
+Genaue messtechnische Vermessung & 8.1, 8.2 & Zehn Versuchsreihen als CSV exportiert und visualisiert, Prüfergebnisse im technischen Bericht \\ \hline
+\caption{Nachweis der Kernanforderungen}\label{tab:nachweis}\\
+\end{longtable}}
+
+\subsection{Terminplanung}\label{sec:terminplanung}
+
+Der Projektplan wurde mit ProjectLibre erstellt (Basisplan vom 17.11.2026). Das Projekt beginnt am 15.10.2026; gearbeitet wird montags bis freitags mit acht Stunden pro Tag, an Feiertagen nicht. 
+Als besondere freie Tage gelten laut Lastenheft die Weihnachtsfeier am 22.12.2026 und das Neujahrstreffen am 04.01.2027; im Plan ist zusätzlich eine Weihnachtspause vom 21.12.2026 bis 05.01.2027 angenommen 
+\offen{Weihnachtspause mit Prof. Pietsch abstimmen}. 
+Der Plan umfasst neun Phasen als Sammelvorgänge, 53 Vorgänge und 14 Meilensteine mit insgesamt 562 Arbeitsstunden. Tabelle~\ref{tab:phasen} fasst die Phasen zusammen, 
+Bild~\ref{fig:gantt} zeigt sie als Balkendiagramm. Die vollständige Vorgangsliste mit Dauer, Arbeit, Terminen, Vorgängern und Pufferzeiten steht im Anhang (Tabelle~\ref{tab:vorgangsliste}).
+
+Die Produktstruktur des Funktionsmusters bildet die Grundlage der Vorgangsplanung:
+\begin{itemize}
+  \item \textbf{Funktionsmuster Kraftsensor aus leitendem PLA}
+  \begin{itemize}
+    \item Mechanik: Verformungskörper, Probenhalterung, Kraft-Weg-Messplatz mit Antrieb
+    \item Sensor: Mäander aus cPLA, PLA-Substrat, Kontaktierung
+    \item Elektronik: Messbrücke, Messverstärker GSV-3USB, Referenzwägezelle mit HX711, Mikrocontroller, Verkabelung
+    \item Software: Firmware, PC-Programm (Anzeige, Filter, Kalibrierung, CSV-Export)
+    \item Dokumentation: CAD-Modell und Zeichnungssatz, Schaltplan, Betriebsanleitung, technischer Bericht
+  \end{itemize}
+\end{itemize}
+
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|p{0.05\linewidth}|p{0.41\linewidth}|p{0.22\linewidth}|p{0.08\linewidth}|p{0.08\linewidth}|}
+\hline
+\cellcolor{kopf}\textbf{Nr.} & \cellcolor{kopf}\textbf{Phase} & \cellcolor{kopf}\textbf{Zeitraum} & \cellcolor{kopf}\textbf{Dauer [AT]} & \cellcolor{kopf}\textbf{Arbeit [h]} \\ \hline\endhead
+1 & Initialisierung und Konzeption & 16.10.26 -- 29.10.26 & 10 & 88 \\ \hline
+2 & Anforderungen und Beschaffung & 30.10.26 -- 19.11.26 & 15 & 76 \\ \hline
+3 & Sensorentwicklung (DMS) & 18.11.26 -- 03.12.26 & 12 & 66 \\ \hline
+4 & Messplatz und Elektronik & 18.11.26 -- 09.12.26 & 16 & 28 \\ \hline
+5 & Softwareentwicklung & 19.11.26 -- 09.12.26 & 15 & 54 \\ \hline
+6 & Pflichtenheft und Präsentation & 20.11.26 -- 10.12.26 & 15 & 44 \\ \hline
+7 & Integration und Vorführung & 04.12.26 -- 17.12.26 & 10 & 24 \\ \hline
+8 & Versuche und Kalibrierung & 27.11.26 -- 21.01.27 & 28 & 106 \\ \hline
+9 & Dokumentation und Abschluss & 10.12.26 -- 27.01.27 & 23 & 76 \\ \hline
+\caption{Projektphasen des Basisplans}\label{tab:phasen}\\
+\end{longtable}}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{bilder/Gantt_Basisplan.png}
+  \caption{Balkendiagramm des Basisplans auf Phasenebene (rot: kritischer Pfad, Rauten: Meilensteine)}\label{fig:gantt}
+\end{figure}
+
+Die Meilensteine zeigt Tabelle~\ref{tab:meilensteine}. Neben den Semesterterminen (Abgabe Pflichtenheft am 10.12.2026, Vorführung am 17.12.2026) sind eigene Meilensteine für den ersten kontaktierten Sensor (M4), 
+die laufende Messkette (M5), die abgeschlossene Kalibrierung (M8) und die Abgabe (M9) gesetzt.
+
 {\small\renewcommand{\arraystretch}{1.25}
 \begin{longtable}{|p{0.475\linewidth}|p{0.151\linewidth}|p{0.269\linewidth}|}
 \hline
@@ -224,12 +411,8 @@ M6 Pflichtenheft, Projektplan, AL abgegeben & 10.12.2026 & in Arbeit \\ \hline
 M7 Funktionsmuster vorgeführt & 17.12.2026 & geplant \\ \hline
 M8 Kalibrierung abgeschlossen & 14.01.2027 & geplant \\ \hline
 M9 Technischer Bericht, Übergabe an Labor & 28.01.2027 & geplant \\ \hline
-\caption{Meilensteine (aus dem Projektantrag)}\\
+\caption{Meilensteine (aus dem Projektantrag)}\label{tab:meilensteine}\\
 \end{longtable}}
-
-\section{Projektumsetzung}
-
-
 
 \subsection*{Erklärung zur Verwendung von KI}
 Für die Erstellung dieses Entwurfs wurden KI-Werkzeuge eingesetzt. Die Verantwortung für die finalen Inhalte liegt vollständig bei den Autoren.

@@ -2,6 +2,15 @@
 \contentsline {section}{\numberline {1}Einleitung}{2}{section.1}%
 \contentsline {section}{\numberline {2}Projektbeschreibung}{2}{section.2}%
 \contentsline {subsection}{\numberline {2.1}Lieferumfang}{2}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}Ausgangslage}{2}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.2}Ausgangslage}{3}{subsection.2.2}%
 \contentsline {subsection}{\numberline {2.3}Anforderungsliste}{3}{subsection.2.3}%
-\contentsline {section}{\numberline {3}Projektumsetzung}{6}{section.3}%
+\contentsline {section}{\numberline {3}Projektumsetzung}{5}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Projektorganisation und Vorgehen}{5}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Technisches Konzept}{7}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Funktionsprinzip}{7}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Sensorelement und Verformungskörper}{8}{subsubsection.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.3}Auslegung und FEM-Simulation}{8}{subsubsection.3.2.3}%
+\contentsline {subsubsection}{\numberline {3.2.4}Fertigung und Kontaktierung}{8}{subsubsection.3.2.4}%
+\contentsline {subsubsection}{\numberline {3.2.5}Messkette, Messplatz und Software}{9}{subsubsection.3.2.5}%
+\contentsline {subsubsection}{\numberline {3.2.6}Verifikation}{9}{subsubsection.3.2.6}%
+\contentsline {subsection}{\numberline {3.3}Terminplanung}{10}{subsection.3.3}%
