@@ -10,6 +10,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage[a4paper,left=2.2cm,right=2.2cm,top=2cm,bottom=2.2cm]{geometry}
 \usepackage{graphicx}
+\usepackage{setspace}
 \usepackage[table]{xcolor}
 \usepackage{longtable,array}
 \usepackage{siunitx}
@@ -36,6 +37,7 @@
 \renewcommand{\headrulewidth}{0pt}
 \fancyfoot[C]{\thepage}
 
+\setstretch{1.15}
 \begin{document}
 
 % ---------------- Deckblatt ----------------
@@ -74,7 +76,7 @@ Dokumentstatus & Abgabe Version 1.0 am 10.12.2026\\ \hline
 \section{Einleitung}
 
 Dieses Pflichtenheft beschreibt, \textbf{wie} und \textbf{womit} das Projektteam die Anforderungen des Auftraggebers 
-im Rahmen des Projekts "Kraftsensor aus leitendem PLA" umsetzt. Es orientiert sich an der DIN 69901-5 und 
+im Rahmen des Projekts \glqq{}Kraftsensor aus leitendem PLA\grqq{} umsetzt. Es orientiert sich an der DIN 69901-5 und 
 dient als Grundlage für die Realisierung, für die Vorführung des Funktionsmusters am 17.12.2026 sowie 
 für die Endabnahme mit dem technischen Bericht am 28.01.2027.
 
@@ -285,75 +287,20 @@ Genaue messtechnische Vermessung & 8.1, 8.2 & Zehn Versuchsreihen als CSV export
 
 \subsection{Projektplanung}
 \label{sec:projektplanung}
+Die vollständige Projektplanung in ProjectLibre ist in den Abbildungen \ref{fig:projektplan} und \ref{fig:gantt} dargestellt. 
 
-Der Projektplan wurde mit ProjectLibre erstellt (Basisplan vom 17.11.2026). Das Projekt beginnt am 15.10.2026; gearbeitet wird montags bis freitags mit acht Stunden pro Tag, an Feiertagen nicht. 
-Als besondere freie Tage gelten laut Lastenheft die Weihnachtsfeier am 22.12.2026 und das Neujahrstreffen am 04.01.2027; im Plan ist zusätzlich eine Weihnachtspause vom 21.12.2026 bis 05.01.2027 angenommen 
-\offen{Weihnachtspause mit Prof. Pietsch abstimmen}. 
-Der Plan umfasst neun Phasen als Sammelvorgänge, 53 Vorgänge und 14 Meilensteine mit insgesamt 562 Arbeitsstunden. Tabelle~\ref{tab:phasen} fasst die Phasen zusammen, 
-Bild~\ref{fig:gantt} zeigt sie als Balkendiagramm. Die vollständige Vorgangsliste mit Dauer, Arbeit, Terminen, Vorgängern und Pufferzeiten steht im Anhang (Tabelle~\ref{tab:vorgangsliste}).
-
-Die Produktstruktur des Funktionsmusters bildet die Grundlage der Vorgangsplanung:
-\begin{itemize}
-  \item \textbf{Funktionsmuster Kraftsensor aus leitendem PLA}
-  \begin{itemize}
-    \item Mechanik: Verformungskörper, Probenhalterung, Kraft-Weg-Messplatz mit Antrieb
-    \item Sensor: Mäander aus cPLA, PLA-Substrat, Kontaktierung
-    \item Elektronik: Messbrücke, Messverstärker GSV-3USB, Referenzwägezelle mit HX711, Mikrocontroller, Verkabelung
-    \item Software: Firmware, PC-Programm (Anzeige, Filter, Kalibrierung, CSV-Export)
-    \item Dokumentation: CAD-Modell und Zeichnungssatz, Schaltplan, Betriebsanleitung, technischer Bericht
-  \end{itemize}
-\end{itemize}
-
-{\small\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{|p{0.05\linewidth}|p{0.41\linewidth}|p{0.22\linewidth}|p{0.08\linewidth}|p{0.08\linewidth}|}
-\hline
-\cellcolor{kopf}\textbf{Nr.} & \cellcolor{kopf}\textbf{Phase} & \cellcolor{kopf}\textbf{Zeitraum} & \cellcolor{kopf}\textbf{Dauer [AT]} & \cellcolor{kopf}\textbf{Arbeit [h]} \\ \hline\endhead
-1 & Initialisierung und Konzeption & 16.10.26 -- 29.10.26 & 10 & 88 \\ \hline
-2 & Anforderungen und Beschaffung & 30.10.26 -- 19.11.26 & 15 & 76 \\ \hline
-3 & Sensorentwicklung (DMS) & 18.11.26 -- 03.12.26 & 12 & 66 \\ \hline
-4 & Messplatz und Elektronik & 18.11.26 -- 09.12.26 & 16 & 28 \\ \hline
-5 & Softwareentwicklung & 19.11.26 -- 09.12.26 & 15 & 54 \\ \hline
-6 & Pflichtenheft und Präsentation & 20.11.26 -- 10.12.26 & 15 & 44 \\ \hline
-7 & Integration und Vorführung & 04.12.26 -- 17.12.26 & 10 & 24 \\ \hline
-8 & Versuche und Kalibrierung & 27.11.26 -- 21.01.27 & 28 & 106 \\ \hline
-9 & Dokumentation und Abschluss & 10.12.26 -- 27.01.27 & 23 & 76 \\ \hline
-\caption{Projektphasen des Basisplans}\label{tab:phasen}\\
-\end{longtable}}
-
-\begin{figure}[htbp]
+\begin{figure}[p]
   \centering
-  \includegraphics[width=\linewidth]{bilder/Gantt_Basisplan.png}
-  \caption{Balkendiagramm des Basisplans auf Phasenebene (rot: kritischer Pfad, Rauten: Meilensteine)}\label{fig:gantt}
+  \fboxsep=0pt \fboxrule=0.4pt
+  \fbox{\includegraphics[page=1,trim=26bp 26bp 26bp 27bp,clip,width=\linewidth,height=0.92\textheight,keepaspectratio]{bilder/Projektplan.pdf}}
+  \caption{VollständigeVorgangsliste}\label{fig:projektplan}
 \end{figure}
 
-Die Meilensteine zeigt Tabelle~\ref{tab:meilensteine}. Neben den Semesterterminen (Abgabe Pflichtenheft am 10.12.2026, Vorführung am 17.12.2026) sind eigene Meilensteine für den ersten kontaktierten Sensor (M4), 
-die laufende Messkette (M5), die abgeschlossene Kalibrierung (M8) und die Abgabe (M9) gesetzt.
-
-{\small\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{|p{0.475\linewidth}|p{0.151\linewidth}|p{0.269\linewidth}|}
-\hline
-\cellcolor{kopf}\textbf{Meilenstein} & \cellcolor{kopf}\textbf{Termin} & \cellcolor{kopf}\textbf{Status} \\ \hline\endhead
-M1 Projektantrag eingereicht & 29.10.2026 & erledigt \\ \hline
-M2 Stückliste fertig, Bauteile bestellt & 05.11.2026 & \offen{offen: Status eintragen} \\ \hline
-M3 Konzept präsentiert & 12.11.2026 & erledigt \\ \hline
-M4 Erster Sensor gedruckt und kontaktiert & 26.11.2026 & \offen{offen: Status eintragen} \\ \hline
-M5 Messkette läuft, erste Kennlinie & 03.12.2026 & \offen{offen: Status eintragen} \\ \hline
-M6 Pflichtenheft, Projektplan, AL abgegeben & 10.12.2026 & in Arbeit \\ \hline
-M7 Funktionsmuster vorgeführt & 17.12.2026 & geplant \\ \hline
-M8 Kalibrierung abgeschlossen & 14.01.2027 & geplant \\ \hline
-M9 Technischer Bericht, Übergabe an Labor & 28.01.2027 & geplant \\ \hline
-\caption{Meilensteine (aus dem Projektantrag)}\label{tab:meilensteine}\\
-\end{longtable}}
-
-\subsection*{Erklärung zur Verwendung von KI}
-Für die Erstellung dieses Entwurfs wurden KI-Werkzeuge eingesetzt. Die Verantwortung für die finalen Inhalte liegt vollständig bei den Autoren.
-
-{\small\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{|p{0.181\linewidth}|p{0.122\linewidth}|p{0.240\linewidth}|p{0.328\linewidth}|}
-\hline
-\cellcolor{kopf}\textbf{Tool / Modell} & \cellcolor{kopf}\textbf{Datum} & \cellcolor{kopf}\textbf{Einsatzzweck} & \cellcolor{kopf}\textbf{Prompt (wesentlicher Teil)} \\ \hline\endhead
-\offen{eintragen} & 02.12.2026 & \offen{eintragen} & \offen{eintragen} \\ \hline
-\end{longtable}}
-
+\begin{figure}[p]
+  \centering
+  \fboxsep=0pt \fboxrule=0.4pt
+  \fbox{\includegraphics[page=1,trim=26bp 26bp 105bp 85bp,clip,width=\linewidth,height=0.92\textheight,keepaspectratio]{bilder/Projekt_Gantt.pdf}}
+  \caption{Gantt-Diagramm mit Abhängigkeiten, Meilensteinen und Ressourcen}\label{fig:gantt}
+\end{figure}
 
 \end{document}
