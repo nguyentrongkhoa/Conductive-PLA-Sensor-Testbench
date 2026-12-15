@@ -1,0 +1,69 @@
+This is BibTeX, Version 0.99d (TeX Live 2025)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: Bericht.aux
+A level-1 auxiliary file: kapitel/00_titelblatt.aux
+A level-1 auxiliary file: kapitel/01_kurzfassung.aux
+A level-1 auxiliary file: kapitel/02_symbolverzeichnis.aux
+A level-1 auxiliary file: kapitel/10_einleitung.aux
+A level-1 auxiliary file: kapitel/20_grundlagen.aux
+A level-1 auxiliary file: kapitel/30_anforderungen_konzept.aux
+A level-1 auxiliary file: kapitel/40_konstruktion_fertigung.aux
+A level-1 auxiliary file: kapitel/50_messaufbau.aux
+A level-1 auxiliary file: kapitel/60_ergebnisse.aux
+A level-1 auxiliary file: kapitel/70_diskussion.aux
+A level-1 auxiliary file: kapitel/80_zusammenfassung_ausblick.aux
+The style file: unsrtnat.bst
+A level-1 auxiliary file: kapitel/90_anhang.aux
+A level-1 auxiliary file: kapitel/99_erklaerung.aux
+Database file #1: literatur.bib
+Database file #2: literatur_ergaenzung.bib
+Warning--I didn't find a database entry for "platzhalter"
+Warning--empty journal in werkleAdditiveManufacturingSensors
+Warning--empty year in werkleAdditiveManufacturingSensors
+Warning--empty year in werkleAdditiveManufacturingSensors
+Warning--empty journal in jasperResearchDevelopment3D2026
+Warning--empty journal in rossettiAerosolJetPrintedPhotonically
+Warning--empty year in rossettiAerosolJetPrintedPhotonically
+Warning--empty year in rossettiAerosolJetPrintedPhotonically
+You've used 11 entries,
+            2481 wiz_defined-function locations,
+            663 strings with 8689 characters,
+and the built_in function-call counts, 4659 in all, are:
+= -- 395
+> -- 277
+< -- 4
++ -- 104
+- -- 82
+* -- 415
+:= -- 787
+add.period$ -- 55
+call.type$ -- 11
+change.case$ -- 22
+chr.to.int$ -- 11
+cite$ -- 18
+duplicate$ -- 217
+empty$ -- 380
+format.name$ -- 97
+if$ -- 964
+int.to.chr$ -- 1
+int.to.str$ -- 12
+missing$ -- 11
+newline$ -- 83
+num.names$ -- 33
+pop$ -- 82
+preamble$ -- 1
+purify$ -- 11
+quote$ -- 0
+skip$ -- 108
+stack$ -- 0
+substring$ -- 142
+swap$ -- 31
+text.length$ -- 1
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 77
+warning$ -- 7
+while$ -- 33
+width$ -- 0
+write$ -- 187
+(There were 8 warnings)

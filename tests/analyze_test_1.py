@@ -37,7 +37,7 @@ V_SUPPLY = 4.0        # V    supply voltage of the divider (supplied by Waveform
 R_FIXED = 10_000.0    # Ohm  fixed resistor at the bottom
 FS = 1.0              # Hz   sampling rate 
 BASELINE_N = 50       # number of initial samples used for R0 (unloaded state)
-PATTERN = "dms_*_test_1.csv"
+PATTERN = "dms_*_test_2.csv"
 # -----------------------------------------------------------------------------
 
 
