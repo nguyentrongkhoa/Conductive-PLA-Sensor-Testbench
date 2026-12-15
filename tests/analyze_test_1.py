@@ -21,7 +21,7 @@ IMPORTANT: set V_SUPPLY to the actual supply voltage of the divider
 
 Usage:
     python analyze_test_1.py                       # all dms_*_test_1.csv in the script folder
-    python analyze_test_1.py --vsupply 3.3 --fs 100
+    python analyze_test_1.py --vsupply 3.3 --fs 100   # fs = samples per second
     python analyze_test_1.py dms_1_test_1.csv --baseline 100 --no-show
 """
 import argparse
@@ -35,7 +35,7 @@ import pandas as pd
 # ------------------------------- Settings ------------------------------------
 V_SUPPLY = 4.0        # V    supply voltage of the divider (supplied by Waveform generator of the Analog Discovery 3)
 R_FIXED = 10_000.0    # Ohm  fixed resistor at the bottom
-FS = None             # Hz   sampling rate; None -> x axis = sample index
+FS = 1.0              # Hz   sampling rate 
 BASELINE_N = 50       # number of initial samples used for R0 (unloaded state)
 PATTERN = "dms_*_test_1.csv"
 # -----------------------------------------------------------------------------
@@ -74,7 +74,7 @@ def analyze(path, v_supply, r_fixed, fs, baseline_n):
     r0 = np.nanmean(r[:n0])
     rel = (r - r0) / r0 * 100.0  # in %
 
-    t = np.arange(v.size) / fs if fs else np.arange(v.size)
+    t = np.arange(v.size) / fs  # time axis in seconds
     i_min, i_max = int(np.nanargmin(r)), int(np.nanargmax(r))
 
     res = {
@@ -100,7 +100,7 @@ def plot(path, data, fs, show):
     import matplotlib.pyplot as plt
 
     res, t, v, r, rel, n0, i_min, i_max = data
-    xlabel = "Time in s" if fs else "Sample"
+    xlabel = "Time in s"
     fig, ax = plt.subplots(3, 1, figsize=(10, 9), sharex=True)
     fig.suptitle(res["file"])
 
@@ -144,7 +144,7 @@ def main():
     ap.add_argument("files", nargs="*", help="CSV files (default: dms_*_test_1.csv)")
     ap.add_argument("--vsupply", type=float, default=V_SUPPLY, help="supply voltage in V")
     ap.add_argument("--rfixed", type=float, default=R_FIXED, help="fixed resistor in Ohm")
-    ap.add_argument("--fs", type=float, default=FS, help="sampling rate in Hz")
+    ap.add_argument("--fs", type=float, default=FS, help="sampling rate in Hz (samples per second)")
     ap.add_argument("--baseline", type=int, default=BASELINE_N,
                     help="number of initial samples used for R0")
     ap.add_argument("--no-show", action="store_true", help="only save plots, do not show them")
@@ -159,7 +159,10 @@ def main():
         sys.exit("No CSV files found.")
 
     print(f"V_SUPPLY = {args.vsupply} V, R_FIXED = {args.rfixed:.0f} Ω, "
-          f"baseline = first {args.baseline} samples\n")
+          f"fs = {args.fs} Hz, baseline = first {args.baseline} samples\n")
+    if args.fs == FS:
+        print("[note] using the default sampling rate; pass --fs or edit FS "
+              "so the time axis is correct.\n")
     rows = []
     for f in files:
         print(f"Evaluating: {os.path.basename(f)}")

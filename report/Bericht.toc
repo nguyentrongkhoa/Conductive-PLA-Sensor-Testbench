@@ -1,6 +1,6 @@
 \babel@toc {ngerman}{}\relax 
 \contentsline {chapter}{Kurzfassung}{ii}{chapter*.1}%
-\contentsline {chapter}{Symbol- und Abkürzungsverzeichnis}{vii}{chapter*.5}%
+\contentsline {chapter}{Symbol- und Abkürzungsverzeichnis}{vi}{chapter*.5}%
 \contentsline {chapter}{\numberline {1}Einleitung}{1}{chapter.1}%
 \contentsline {chapter}{\numberline {2}Grundlagen und Stand der Technik}{2}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Messprinzipien für Kräfte}{2}{section.2.1}%
