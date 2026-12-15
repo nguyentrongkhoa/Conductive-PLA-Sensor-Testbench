@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Kontaktierung und Kleben.md",
+                "file": "Literatur.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Kontaktierung und Kleben"
+              "title": "Literatur"
             }
           },
           {
@@ -233,6 +233,8 @@
   },
   "active": "bab638533413f58f",
   "lastOpenFiles": [
+    "Messschaltung.md",
+    "Kontaktierung und Kleben.md",
     "Literatur.md",
     "Messverstärker.md",
     "Lessons Learned.md",
@@ -243,7 +245,6 @@
     "Pasted image 20261121072511.png",
     "Pasted image 20261121072511 1.png",
     "Versuchsplanung.md",
-    "Kontaktierung und Kleben.md",
     "sed6Auq6n",
     "attachments/sensor_3_seitenansicht.png",
     "attachments/federkoerper_2_ltr_herleitung.png",
@@ -254,7 +255,6 @@
     "Projektplanung.md",
     "Projektauftrag.md",
     "Notes.md",
-    "Messschaltung.md",
     "Labor.md",
     "Grundlagen.md",
     "sedxbwGdd",
