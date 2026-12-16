@@ -259,18 +259,138 @@ eingeschmolzener Draht, derselbe Draht mit zusätzlichem Protopasta, Silberleitl
 Kontaktfläche als Referenz. Bewertet werden der Übergangswiderstand und seine Stabilität nach einer Stunde, nach mehrfachem Biegen und am Folgetag.
 \todo{Ergebnis des Vorversuchs und gewähltes Verfahren ergänzen. Nachbearbeitung (Aushärtung, Zugentlastung) und Qualitätsprüfung des Ausgangswiderstands beschreiben.}
 
-Tests nach Fertigung (sensor 15a):
-dms 1: blau schwarz kabeln
-dms 2: orange grün
-dms 3: blau schwarz
-dms 4: gelb weiß
-dms 5: grau weiß, kleine Kupferfläche
-dms 6: 2xblau, kleine Kupferfläche
-dms 7: 2xrot
-dms 8: ohne kupferband
+\subsection{Stabilitätstest der Kontaktierung}
+\label{sec:stabilitaetstest}
 
-Spannungsteiler: 4V, mit 10K Widerstand unten, DMS oben
+\noindent Nach der Fertigung wurden acht Sensoren (Typ 15a, im Folgenden dms~1 bis dms~8) ohne mechanische Belastung vermessen. 
+Ziel ist es, die zeitliche Stabilität der Kontaktierung zu prüfen, da eine Drift des Übergangswiderstands
+nicht von einer echten Widerstandsänderung des Mäanders zu unterscheiden ist (vgl.\ Abschnitt~\ref{sec:kontaktierung}). 
+Die Sensoren unterscheiden sich in den verwendeten Anschlusskabeln und in der Ausführung der Kupferkontaktfläche 
+(Tabelle~\ref{tab:stabilitaet}).
 
-test 1: widerstand ohne Belastung für 20min (mit Spannungsteiler), um Stabilität der Kontaktierung zu überprüfen
-test 2: 2 Stunden
+\myvspace
 
+\noindent Der Widerstand wird mit einem Spannungsteiler bestimmt: Der Sensor $R_\mathrm{DMS}$ liegt oben, ein Festwiderstand 
+$R_\mathrm{F}=\SI{10}{\kilo\ohm}$ unten. Die Speisespannung $U_0=\SI{4}{\volt}$ liefert der Wellenformgenerator des Analog Discovery~3, 
+mit einem Oszilloskopkanal wird die Spannung $U_\mathrm{m}$ über $R_\mathrm{F}$ mit einer Abtastrate von \SI{1}{\hertz} aufgezeichnet. 
+Daraus folgt
+\begin{equation}
+  R_\mathrm{DMS} = R_\mathrm{F}\,\frac{U_0 - U_\mathrm{m}}{U_\mathrm{m}} .
+\end{equation}
+Die Auswertung erfolgt mit einem Python-Skript. Als Bezugswert $R_0$ dient der Mittelwert der ersten 50~Abtastwerte. 
+Aus $R_\mathrm{DMS}(t)$ werden das Minimum, das Maximum, die Spannweite (Maximum minus Minimum) und die größte relative Widerstandsänderung 
+$\Delta R / R_0$ bestimmt. Es wurden zwei Tests durchgeführt:
+\begin{itemize}
+  \item \textbf{Test~1:} Kurzzeitmessung ohne Belastung mit \num{1000} Abtastwerten (ca.\ \SI{17}{\minute}) für alle acht Sensoren.
+  \item \textbf{Test~2:} Langzeitmessung ohne Belastung über mehrere Stunden für dms~4, dms~6 und dms~7.
+\end{itemize}
+% TODO: Dauer Test 1 prüfen (Notiz: 20 min, Daten: 1000 Abtastwerte bei 1 Hz = ca. 17 min); Dauer Test 2 prüfen (Notiz: 2 h, Daten: 7200 s / 14800 s / 10000 s).
+
+\noindent Die Messauflösung wird durch die Quantisierung des Analog-Digital-Wandlers begrenzt. Eine Stufe von etwa \SI{0.9}{\milli\volt} in $U_\mathrm{m}$ entspricht 
+bei $R_\mathrm{DMS}\approx\SI{6.5}{\kilo\ohm}$ rund \SI{6}{\ohm}, also etwa \SI{0.1}{\percent}. Das ist die Treppenform der Messkurven 
+(Abbildungen~\ref{fig:stab_dms7}--\ref{fig:stab_dms8}) und zugleich die untere Grenze für das erkennbare Rauschen.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ergebnisse der Stabilitätstests ohne Belastung ($R_0$: Mittelwert der ersten 50 Abtastwerte)}
+  \label{tab:stabilitaet}
+  \small
+  \begin{tabularx}{\textwidth}{@{}llrrrrr@{}}
+    \toprule
+    Sensor & Kabel / Besonderheit & Test & Dauer in s & $R_0$ in \si{\ohm} & Spannweite in \si{\ohm} & $\max|\Delta R/R_0|$ in \si{\percent} \\
+    \midrule
+    dms~1 & blau, schwarz                 & 1 & 1000  & \num{6459}  & \num{43}   & \num{0.50} \\
+    dms~2 & orange, grün                  & 1 & 1000  & \num{6054}  & \num{23}   & \num{0.28} \\
+    dms~3 & blau, schwarz                 & 1 & 1000  & \num{6437}  & \num{67}   & \num{0.90} \\
+    dms~4 & gelb, weiß                    & 1 & 1000  & \num{6087}  & \num{35}   & \num{0.46} \\
+    dms~5 & grau, weiß; kleine Kupferfläche & 1 & 1000 & \num{7148}  & \num{145}  & \num{1.55} \\
+    dms~6 & 2$\times$ blau; kleine Kupferfläche & 1 & 1000 & \num{6680} & \num{31} & \num{0.28} \\
+    dms~7 & 2$\times$ rot                 & 1 & 1000  & \num{6464}  & \num{24}   & \num{0.20} \\
+    dms~8 & ohne Kupferband               & 1 & 1000  & \num{42868} & \num{5382} & \num{11.10} \\
+    \midrule
+    dms~4 & gelb, weiß                    & 2 & 7200  & \num{6131}  & \num{182}  & \num{1.80} \\
+    dms~6 & 2$\times$ blau; kleine Kupferfläche & 2 & 14800 & \num{6655} & \num{50} & \num{0.57} \\
+    dms~7 & 2$\times$ rot                 & 2 & 10000 & \num{6409}  & \num{24}   & \num{0.19} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\noindent Die Messungen lassen sich in vier Beobachtungen zusammenfassen.
+
+\myvspace
+
+\noindent \textbf{Einlaufverhalten.} Bei dms~1, 3, 4 und 5 fällt der Widerstand in Test~1 über die gesamte Messzeit ab (\SIrange{-0.3}{-1.5}{\percent}), 
+bei dms~5 besonders stark in den ersten Sekunden. Diese Drift ist deutlich größer als das Rauschen von etwa \SI{0.1}{\percent}. 
+Als mögliche Ursachen kommen Relaxation des Materials oder des Kontakts sowie ein thermisches Gleichgewicht nach dem Anfassen in Frage; 
+das ist eine Vermutung und wurde nicht gezielt untersucht. 
+Für die späteren Kraftmessungen folgt daraus, dass der Sensor vor der Messung einige Minuten ruhen sollte und $R_0$ nicht aus den ersten 
+Sekunden bestimmt werden darf.
+
+\myvspace
+
+\noindent \textbf{Stabilster Sensor.} dms~7 zeigt in Test~1 und Test~2 keinen erkennbaren Trend. Über \SI{10000}{\second} bleibt die Abweichung bei 
+\SI{0.19}{\percent}, was dem Auflösungsrauschen von etwa einer bis zwei Stufen entspricht (Abbildung~\ref{fig:stab_dms7}). 
+dms~6 ist stabil mit einem Abfall von etwa \SI{0.4}{\percent} in der ersten Stunde, danach bleibt der Widerstand konstant. 
+Ein eindeutiger Einfluss der kleinen Kupferfläche (dms~5 und 6) lässt sich nicht ableiten: dms~5 driftet stark, dms~6 dagegen kaum.
+\todo{Prüfen, was bei dms~7 anders ist (Kabel, Lötstelle, Druckparameter).}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{dms_7_test_2_plot.png}
+  \caption{Langzeitmessung ohne Belastung an dms~7 (Test~2). Oben: Spannung über dem Festwiderstand, Mitte: $R_\mathrm{DMS}$, unten: $\Delta R/R_0$}
+  \label{fig:stab_dms7}
+\end{figure}
+
+\myvspace
+
+\noindent \textbf{Störungen in der Langzeitmessung von dms~4.} In Test~2 treten zwei Einbrüche des Widerstands bei etwa \SI{1470}{\second} und \SI{2730}{\second} auf 
+(jeweils etwa \SI{-1.2}{\percent}). Der Widerstand fällt schnell und erholt sich in einigen hundert Sekunden. Nach dem zweiten Einbruch bleibt er über 
+etwa \SI{1000}{\second} unter dem vorherigen Niveau. Zusätzlich gibt es zwei Einzelspitzen bei etwa \SI{5000}{\second} und \SI{6750}{\second} (bis \SI{+1.8}{\percent}). 
+Der Verlauf deutet auf mechanische oder thermische Einflüsse mit anschließender Relaxation hin, die Einzelspitzen auf Kontakt- oder Handhabungsartefakte 
+(Abbildung~\ref{fig:stab_dms4}). 
+\todo{Ursache der Ereignisse bei \SI{1470}{\second}, \SI{2730}{\second}, \SI{5000}{\second} und \SI{6750}{\second} ergänzen (z.\,B.\ Berührung oder Bewegung der Kabel).}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{dms_4_test_2_plot.png}
+  \caption{Langzeitmessung ohne Belastung an dms~4 (Test~2) mit zwei Einbrüchen und zwei Einzelspitzen}
+  \label{fig:stab_dms4}
+\end{figure}
+
+\myvspace
+
+\noindent \textbf{Sensor ohne Kupferband.} dms~8 hat mit \SI{42.9}{\kilo\ohm} einen etwa 6- bis 7-mal höheren Widerstand als die übrigen Sensoren (\SIrange{6}{7}{\kilo\ohm}) 
+und driftet um etwa \SI{11}{\percent}, mit einer Stufe von etwa \SI{3}{\percent} bei \SI{270}{\second} (Abbildung~\ref{fig:stab_dms8}). 
+Der Übergangswiderstand zwischen Draht und cPLA dominiert hier offenbar die Messung, sodass die Kupferkontaktfläche für eine stabile Kontaktierung 
+erforderlich ist.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{dms_8_test_1_plot.png}
+  \caption{Messung ohne Belastung an dms~8 ohne Kupferband (Test~1)}
+  \label{fig:stab_dms8}
+\end{figure}
+
+\myvspace
+
+\noindent \textbf{Folgerung für den Kraftsensor.} Die Drift der besseren Sensoren liegt in Test~1 bei \SIrange{0.2}{1.5}{\percent} und in Test~2 bei etwa \SIrange{0.2}{0.6}{\percent}. 
+Sie liegt damit in der Größenordnung der erwarteten Widerstandsänderung unter Last. 
+\todo{Erwartete $\Delta R/R_0$ bei \SI{100}{\newton} aus der FEM-Simulation (Abschnitt~\ref{sec:fem_simulation}) einsetzen und mit der Drift vergleichen.} 
+Eine einzelne Messung im Spannungsteiler ist deshalb nicht ausreichend. 
+Vorgesehen ist eine Wheatstone-Brücke mit einem baugleichen, unbelasteten Dummy-Sensor, damit sich Drift und Temperatureinflüsse gleichermaßen auf beide 
+Zweige auswirken und herausfallen. Für Sensor und Dummy wird die Kontaktierung des stabilsten Sensors (dms~7) verwendet. 
+Die Tests wurden ohne Last durchgeführt und zeigen daher nur die Stabilität der Kontaktierung, nicht die Lastempfindlichkeit.
+
+% --- Ursprüngliche Notizen (Stand 16.12.) ---
+% Tests nach Fertigung (sensor 15a):
+% dms 1: blau schwarz kabeln
+% dms 2: orange grün
+% dms 3: blau schwarz
+% dms 4: gelb weiß
+% dms 5: grau weiß, kleine Kupferfläche
+% dms 6: 2xblau, kleine Kupferfläche
+% dms 7: 2xrot
+% dms 8: ohne Kupferband
+% Spannungsteiler: 4V, mit 10K Widerstand unten, DMS oben
+% test 1: widerstand ohne Belastung für 20min (mit Spannungsteiler), um Stabilität der Kontaktierung zu überprüfen
+% test 2: 2 Stunden
