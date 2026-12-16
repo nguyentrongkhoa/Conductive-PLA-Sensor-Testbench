@@ -288,7 +288,7 @@ $\Delta R / R_0$ bestimmt. Es wurden zwei Tests durchgeführt:
 
 \noindent Die Messauflösung wird durch die Quantisierung des Analog-Digital-Wandlers begrenzt. Eine Stufe von etwa \SI{0.9}{\milli\volt} in $U_\mathrm{m}$ entspricht 
 bei $R_\mathrm{DMS}\approx\SI{6.5}{\kilo\ohm}$ rund \SI{6}{\ohm}, also etwa \SI{0.1}{\percent}. Das ist die Treppenform der Messkurven 
-(Abbildungen~\ref{fig:stab_dms7}--\ref{fig:stab_dms8}) und zugleich die untere Grenze für das erkennbare Rauschen.
+(Abbildungen~\ref{fig:stab_dms7}--\ref{fig:stab_dms8}) und zugleich die Auflösungsgrenze. Das effektive Rauschen (Effektivwert aus den Differenzen aufeinanderfolgender Abtastwerte) beträgt etwa \SI{2.3}{\ohm}, also rund \SI{0.04}{\percent}.
 
 \begin{table}[htbp]
   \centering
@@ -320,7 +320,7 @@ bei $R_\mathrm{DMS}\approx\SI{6.5}{\kilo\ohm}$ rund \SI{6}{\ohm}, also etwa \SI{
 \myvspace
 
 \noindent \textbf{Einlaufverhalten.} Bei dms~1, 3, 4 und 5 fällt der Widerstand in Test~1 über die gesamte Messzeit ab (\SIrange{-0.3}{-1.5}{\percent}), 
-bei dms~5 besonders stark in den ersten Sekunden. Diese Drift ist deutlich größer als das Rauschen von etwa \SI{0.1}{\percent}. 
+bei dms~5 besonders stark in den ersten Sekunden. Diese Drift ist deutlich größer als die Quantisierungsstufe von etwa \SI{0.1}{\percent} und das effektive Rauschen von etwa \SI{0.04}{\percent}. 
 Als mögliche Ursachen kommen Relaxation des Materials oder des Kontakts sowie ein thermisches Gleichgewicht nach dem Anfassen in Frage; 
 das ist eine Vermutung und wurde nicht gezielt untersucht. 
 Für die späteren Kraftmessungen folgt daraus, dass der Sensor vor der Messung einige Minuten ruhen sollte und $R_0$ nicht aus den ersten 
@@ -329,7 +329,7 @@ Sekunden bestimmt werden darf.
 \myvspace
 
 \noindent \textbf{Stabilster Sensor.} dms~7 zeigt in Test~1 und Test~2 keinen erkennbaren Trend. Über \SI{10000}{\second} bleibt die Abweichung bei 
-\SI{0.19}{\percent}, was dem Auflösungsrauschen von etwa einer bis zwei Stufen entspricht (Abbildung~\ref{fig:stab_dms7}). 
+\SI{0.19}{\percent}, was dem Umspringen um ein bis zwei Quantisierungsstufen entspricht (Abbildung~\ref{fig:stab_dms7}). 
 dms~6 ist stabil mit einem Abfall von etwa \SI{0.4}{\percent} in der ersten Stunde, danach bleibt der Widerstand konstant. 
 Ein eindeutiger Einfluss der kleinen Kupferfläche (dms~5 und 6) lässt sich nicht ableiten: dms~5 driftet stark, dms~6 dagegen kaum.
 \todo{Prüfen, was bei dms~7 anders ist (Kabel, Lötstelle, Druckparameter).}
